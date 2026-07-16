@@ -16,7 +16,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Maha — Product Designer & Design Engineer",
+  title: "Maha — Digital Product Designer",
   description:
     "Designing products that help people feel more capable, connected, and supported.",
 };
