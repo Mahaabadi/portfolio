@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------
-   DESIGN TOKENS — the visual constants of the site.
+   DESIGN TOKENS
 --------------------------------------------- */
 :root {
   /* Color */
@@ -13,8 +13,12 @@
   --color-ink-soft: #6f6f68;
   --color-line: #e6e4df;
   --color-accent: #3a5a4a;
+  --color-parchment: #F5F0E4;
+  --color-ivory: #FBF8F0;
+  --color-olive: #51563B;
+  --color-oxblood: #791D29;
 
-  /* Spacing scale (rem) */
+  /* Spacing scale */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -45,23 +49,255 @@
 /* ---------------------------------------------
    BASE STYLES
 --------------------------------------------- */
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-bg);
+  background-color: var(--color-parchment);
+  background-image: radial-gradient(
+    circle,
+    rgb(from var(--color-olive) r g b / 12%) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
   color: var(--color-ink);
   font-family: var(--font-sans, system-ui, sans-serif);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Accessibility: respect users who prefer less motion */
+/* ---------------------------------------------
+   TYPOGRAPHY SYSTEM
+--------------------------------------------- */
+
+/* Lora — editorial and case study headings */
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif, Georgia, serif);
+}
+
+/* Kalam — selected handwritten headings */
+
+.handwritten-heading {
+  font-family: var(--font-handwritten, cursive);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Kalam — handwritten annotations */
+
+.handwritten-note {
+  font-family: var(--font-handwritten, cursive);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* DM Sans — functional interface typography */
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+/* ---------------------------------------------
+   FLOATING NAVIGATION
+--------------------------------------------- */
+
+.site-nav {
+  position: sticky;
+  top: 24px;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+  padding-inline: 16px;
+  pointer-events: none;
+}
+
+.site-nav-bar {
+  pointer-events: auto;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  max-width: 100%;
+  min-height: 58px;
+  padding: 0 52px;
+  background-color: #E6DCCB;
+  border-radius: 26px;
+  border: 1px solid rgba(191, 174, 151, 0.2);
+
+  box-shadow:
+    0 8px 20px rgba(77, 16, 28, 0.08),
+    0 1px 3px rgba(77, 16, 28, 0.04);
+}
+
+.site-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 26px;
+  row-gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav-link {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+  min-height: 44px;
+  padding: 7px 3px;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: var(--text-base);
+  font-weight: 400;
+  color: #51563B;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+
+/* Reserve space for bold text */
+
+.site-nav-link[data-label]::before {
+  content: attr(data-label);
+  visibility: hidden;
+  font-weight: 700;
+  grid-area: 1 / 1;
+  height: 0;
+}
+
+/* Visible navigation label */
+
+.site-nav-link > span {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  transition: transform 200ms var(--ease);
+}
+
+/* Handwritten marker stroke */
+
+.site-nav-link::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -7px;
+  right: -7px;
+  top: 46%;
+  bottom: 9px;
+
+  background-color: rgba(180, 130, 133, 0.31);
+
+  clip-path: polygon(
+    0% 16%,
+    13% 6%,
+    31% 11%,
+    58% 0%,
+    95% 5%,
+    100% 25%,
+    97% 92%,
+    67% 85%,
+    32% 100%,
+    1% 89%
+  );
+
+  transform: rotate(-3deg);
+
+  mask-image: linear-gradient(
+    to right,
+    black 0%,
+    black 85%,
+    transparent 100%
+  );
+
+  mask-repeat: no-repeat;
+  mask-position: left center;
+  mask-size: 0% 100%;
+
+  transition: mask-size 380ms
+    cubic-bezier(0.22, 0.75, 0.35, 1);
+
+  pointer-events: none;
+}
+
+/* Hovered and selected navigation items */
+
+.site-nav-link:hover,
+.site-nav-link:focus-visible,
+.site-nav-link[aria-current] {
+  color: #791D29;
+  text-decoration: none;
+}
+
+/* Gentle enlargement and warm text shadow */
+
+.site-nav-link:hover > span,
+.site-nav-link:focus-visible > span,
+.site-nav-link[aria-current] > span {
+  font-weight: 700;
+  transform: scale(1.06);
+  text-shadow: 0 1px 6px rgba(121, 29, 41, 0.10);
+}
+
+/* Reveal marker stroke from left to right */
+
+.site-nav-link:hover::after,
+.site-nav-link:focus-visible::after,
+.site-nav-link[aria-current]::after {
+  mask-size: 118% 100%;
+}
+
+/* Mobile navigation */
+
+@media (max-width: 640px) {
+  .site-nav-bar {
+    padding: 5px 20px;
+  }
+
+  .site-nav-list {
+    column-gap: 14px;
+  }
+
+  .site-nav-link {
+    font-size: 0.875rem;
+  }
+}
+
+/* Accessible navigation motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav-link > span {
+    transform: none !important;
+  }
+
+  .site-nav-link,
+  .site-nav-link > span,
+  .site-nav-link::after {
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------
+   ACCESSIBILITY
+--------------------------------------------- */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {
@@ -70,14 +306,14 @@ body {
   }
 }
 
-/* Visible keyboard focus indicator across the whole site */
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* Skip link — hidden until a keyboard user tabs to it */
+/* Skip link */
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -89,41 +325,52 @@ body {
   border-radius: var(--radius);
   text-decoration: none;
 }
+
 .skip-link:focus {
   left: var(--space-4);
   top: var(--space-4);
 }
 
-/* Project card — gentle lift and image zoom on hover */
+/* ---------------------------------------------
+   PROJECT CARDS
+--------------------------------------------- */
+
 .project-card {
   transition: transform var(--duration) var(--ease);
 }
+
 .project-card:hover {
   transform: translateY(-4px);
 }
+
 .project-card img {
   transition: transform var(--duration) var(--ease);
 }
+
 .project-card:hover img {
   transform: scale(1.03);
 }
 
-/* Selected Work grid: single column on mobile, two columns on wider screens */
+/* Selected Work grid */
+
 .work-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-8);
 }
+
 @media (min-width: 720px) {
   .work-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* Inline text link with hover underline */
+/* Inline text links */
+
 .text-link {
   text-decoration: none;
 }
+
 .text-link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
