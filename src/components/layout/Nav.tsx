@@ -1,96 +1,105 @@
-// src/components/layout/Nav.tsx
+
+"use client";
 
 import Link from "next/link";
-import { Container } from "@/components/layout/Container";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 const links = [
-  { label: "Work", href: "/#work" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
+  { label: "Maha", href: "/#top", external: false },
+  { label: "Work", href: "/#work", external: false },
+  { label: "About", href: "/about", external: false },
+  { label: "Contact", href: "/contact", external: false },
+  { label: "Résumé", href: "/resume.pdf", external: true },
+] as const;
 
 export function Nav() {
-  return (
-    <header
-      style={{
-        position: "sticky",
-        top: 0,
-        zIndex: 50,
-        backgroundColor: "color-mix(in srgb, var(--color-bg) 88%, transparent)",
-        backdropFilter: "blur(8px)",
-        borderBottom: "1px solid var(--color-line)",
-      }}
-    >
-      <Container>
-        <nav
-          aria-label="Primary"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            height: "4rem",
-            gap: "var(--space-4)",
-          }}
-        >
-          <Link
-            href="/"
-            style={{
-              flexShrink: 0,
-              fontWeight: 600,
-              fontSize: "var(--text-lg)",
-              color: "var(--color-ink)",
-              textDecoration: "none",
-              letterSpacing: "-0.01em",
-            }}
-          >
-            Maha
-          </Link>
+  const pathname = usePathname();
+  const navRef = useRef<HTMLElement>(null);
+  const [workReached, setWorkReached] = useState(false);
 
-          <ul
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "var(--space-4)",
-              listStyle: "none",
-              margin: 0,
-              padding: 0,
-            }}
-          >
-            {links.map((link) => (
-              <li key={link.href}>
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const nav = navRef.current;
+    const work = document.getElementById("work");
+
+    if (!nav || !work) return;
+
+    const syncSection = () => {
+      setWorkReached(
+        work.getBoundingClientRect().top <=
+          nav.getBoundingClientRect().bottom + 88,
+      );
+    };
+
+    syncSection();
+
+    window.addEventListener("scroll", syncSection, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", syncSection);
+
+    return () => {
+      window.removeEventListener("scroll", syncSection);
+      window.removeEventListener("resize", syncSection);
+    };
+  }, [pathname]);
+
+  // The page behind the floating navigation softly fades as visitors scroll.
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    function syncScroll() {
+      if (nav) {
+        const value = window.scrollY > 16 ? "true" : "false";
+        if (nav.dataset.scrolled !== value) nav.dataset.scrolled = value;
+      }
+    }
+    syncScroll();
+    window.addEventListener("scroll", syncScroll, { passive: true });
+    return () => window.removeEventListener("scroll", syncScroll);
+  }, [pathname]);
+
+  const homeSection = workReached ? "/#work" : "/#top";
+  const currentHref = pathname === "/" ? homeSection : pathname;
+  const currentType = pathname === "/" ? "location" : "page";
+
+  return (
+    <header className="site-nav" ref={navRef}>
+      <nav aria-label="Primary" className="site-nav-bar">
+        <ul className="site-nav-list">
+          {links.map((link) => (
+            <li key={link.href}>
+              {link.external ? (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="site-nav-link"
+                  data-label={link.label}
+                >
+                  <span>{link.label}</span>
+                </a>
+              ) : (
                 <Link
                   href={link.href}
-                  style={{
-                    fontSize: "var(--text-base)",
-                    color: "var(--color-ink-muted)",
-                    textDecoration: "none",
-                  }}
+                  className="site-nav-link"
+                  data-label={link.label}
+                  aria-current={
+                    currentHref === link.href
+                      ? currentType
+                      : undefined
+                  }
                 >
-                  {link.label}
+                  <span>{link.label}</span>
                 </Link>
-              </li>
-            ))}
-
-            <li>
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  fontSize: "var(--text-base)",
-                  color: "var(--color-ink)",
-                  textDecoration: "none",
-                  border: "1px solid var(--color-line)",
-                  borderRadius: "var(--radius)",
-                  padding: "var(--space-2) var(--space-4)",
-                }}
-              >
-                Résumé
-              </a>
+              )}
             </li>
-          </ul>
-        </nav>
-      </Container>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 }

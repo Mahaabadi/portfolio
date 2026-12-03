@@ -1,17 +1,26 @@
-// src/app/layout.tsx
-// The root shell wrapped around every page: fonts, skip link, nav, footer.
-// Anything here appears on all pages automatically.
-
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { DM_Sans, Lora, Kalam } from "next/font/google";
 import "./globals.css";
+import "./portfolio-home-refinement.css";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 
-// Load Inter and expose it as the --font-sans variable used in globals.css.
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const lora = Lora({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const kalam = Kalam({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-handwritten",
   display: "swap",
 });
 
@@ -27,9 +36,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${lora.variable} ${kalam.variable}`}
+    >
       <body>
-        {/* Accessibility: lets keyboard users jump straight to the content */}
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>

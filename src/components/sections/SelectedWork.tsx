@@ -1,58 +1,40 @@
 // src/components/sections/SelectedWork.tsx
-// The heart of the homepage: a few featured projects as product stories.
-// Reads from projects.ts, shows the impact line first, and links to each project.
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { projects } from "@/lib/projects";
+import styles from "./SelectedWork.module.css";
 
-// Show only featured projects, in their chosen order.
+// The flagship is first; keep the remaining featured projects in their chosen order.
 const featured = projects
-  .filter((p) => p.featured)
-  .sort((a, b) => a.order - b.order);
-
-const group = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12 } },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5 },
-  },
-};
+  .filter((project) => project.featured)
+  .sort((a, b) => {
+    if (a.slug !== b.slug) {
+      if (a.slug === "gradcircle") return -1;
+      if (b.slug === "gradcircle") return 1;
+    }
+    return a.order - b.order;
+  });
 
 export function SelectedWork() {
-  const reduce = useReducedMotion();
-
   return (
-    <section id="work" style={{ paddingBlock: "var(--space-24)" }}>
+    <section id="work" className={styles.section}>
       <Container>
-        <SectionHeader
-          label="Selected work"
-          title="A few products worth exploring"
-          intro="Where understanding people closely led to calmer, clearer software."
-        />
+        <header className="maha-work-header">
+          <p className="maha-work-label">Selected projects</p>
+          <h2 className="maha-work-title">My Work</h2>
+          <p className="maha-work-intro">From research and problem framing to prototyping and usability evaluation, these projects demonstrate how I translate evidence into design decisions.</p>
+        </header>
 
-        <motion.div
-          className="work-grid"
-          variants={reduce ? undefined : group}
-          initial={reduce ? false : "hidden"}
-          whileInView={reduce ? undefined : "show"}
-          viewport={{ once: true, margin: "-80px" }}
-        >
+        <div className={styles.grid}>
           {featured.map((project) => (
-            <motion.div key={project.slug} variants={reduce ? undefined : item}>
-              <ProjectCard project={project} />
-            </motion.div>
+            <div
+              key={project.slug}
+              className={project.slug === "gradcircle" ? styles.featured : undefined}
+            >
+              <ProjectCard project={project} prominent={project.slug === "gradcircle"} />
+            </div>
           ))}
-        </motion.div>
+        </div>
       </Container>
     </section>
   );

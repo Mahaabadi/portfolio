@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>window.__resources={};</script>
+<meta charset="utf-8">
+<title>GradCircle desktop prototype</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F6F3}
+a{color:#3A2C9C}a:hover{color:#251a6e}
+.gd *{box-sizing:border-box}
+.gd button,.gd input,.gd select,.gd textarea{font-family:inherit}
+.gd h1,.gd h2,.gd h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;color:#17151F}
+.cv{background-color:#EFEDF7;background-size:cover;background-position:center;background-repeat:no-repeat}
+.cv-hero{background-image:url(./assets/bce14110f3032dc231c704cc900b64b7.svg)}
+.cv-outdoors{background-image:url(./assets/31a47fc00496eb2e7b12cb11ece6a57c.svg)}
+.cv-research{background-image:url(./assets/1abd8a311cefdbc1466396b5905a20c1.svg)}
+.cv-social{background-image:url(./assets/17aab2cae4d085373528155b83158c28.svg)}
+.cv-culture{background-image:url(./assets/d2c1d246386d62e589915af763237c75.svg)}
+.cv-career{background-image:url(./assets/a28032dc71ebfd70e75d9d508f188a85.svg)}
+.cv-policy{background-image:url(./assets/227691b347645af8b2642cc58804090d.svg)}
+.cv-tech{background-image:url(./assets/b51bafd3078625a4cd269437564405af.svg)}
+.cv-film{background-image:url(./assets/6f9c38bb39d5beef9ceaa8cce1e288dc.svg)}
+.hero-banner{background:#EFEDF7 url(./assets/bce14110f3032dc231c704cc900b64b7.svg) no-repeat right center;background-size:auto 100%}
+.av{display:flex;align-items:center;justify-content:center;border-radius:14px;font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;flex:0 0 auto;letter-spacing:.02em}
+.av-violet{background:#4B3BAF;color:#fff}.av-coral{background:#E8875B;color:#17151F}.av-teal{background:#2F7365;color:#fff}
+.av-gold{background:#F2C14E;color:#17151F}.av-ink{background:#2E2470;color:#fff}.av-sky{background:#B7C6EE;color:#17151F}
+.btn{min-height:44px;border-radius:12px;font-size:15px;font-weight:600;padding:0 18px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn-primary{background:#4B3BAF;color:#fff}.btn-primary:hover{background:#3A2C9C}
+.btn-primary:disabled{background:#D4D0E6;color:#4A4760;cursor:not-allowed}
+.btn-secondary{background:#fff;color:#2E2470;border-color:#CFCBE0}.btn-secondary:hover{background:#F1EFF9}
+.btn-secondary:disabled{background:#F1F0F4;color:#6A6778;cursor:not-allowed}
+.btn-done{background:#E3F3EA;color:#155C39;border-color:#BFE3CE}
+.btn-ghost{background:transparent;color:#3A2C9C;padding:0 10px}.btn-ghost:hover{background:#EFEDF7}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #CFCBE0;background:#fff;color:#2B2838;font-size:14px;font-weight:500;cursor:pointer}
+.chip:hover{border-color:#8E86C9}
+.chip.on{background:#4B3BAF;border-color:#4B3BAF;color:#fff}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:#EFEDF7;color:#3A3550;font-size:12px;font-weight:500;white-space:nowrap}
+.tag-gold{background:#FFF3D6;color:#5E4205}.tag-green{background:#E3F3EA;color:#155C39}
+.ecard{background:#fff;border:1px solid #E6E3EC;border-radius:18px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;cursor:pointer;color:inherit;font:inherit;transition:box-shadow .15s,transform .15s}
+.ecard:hover{box-shadow:0 8px 24px rgba(30,24,80,.10);transform:translateY(-2px)}
+.panel{background:#fff;border:1px solid #E6E3EC;border-radius:18px}
+.datebadge{position:absolute;left:12px;top:12px;background:#fff;border-radius:12px;width:52px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;color:#2E2470;box-shadow:0 2px 6px rgba(20,18,40,.15)}
+.nav{width:100%;min-height:44px;display:flex;align-items:center;gap:12px;padding:0 12px;border:none;border-radius:12px;background:transparent;color:#3A3748;font-size:15px;font-weight:500;cursor:pointer;text-align:left}
+.nav:hover{background:#F1EFF9}.nav.on{background:#EFEDF7;color:#2E2470;font-weight:600}
+.seg{min-height:38px;padding:0 16px;border:none;border-radius:10px;background:transparent;font-size:14px;font-weight:600;color:#55526A;cursor:pointer}
+.seg.on{background:#fff;color:#2E2470;box-shadow:0 1px 2px rgba(20,18,40,.12)}
+.field{width:100%;min-height:46px;border:1px solid #CFCBE0;border-radius:12px;padding:0 14px;font-size:15px;color:#17151F;background:#fff}
+textarea.field{padding:12px 14px;min-height:150px;resize:vertical;line-height:1.45}
+.field:focus-visible,.chip:focus-visible,.btn:focus-visible,.ecard:focus-visible,.nav:focus-visible,.opt:focus-visible{outline:2px solid #4B3BAF;outline-offset:2px}
+.label{font-size:13px;font-weight:600;color:#3A3748;display:block;margin-bottom:6px}
+.opt{width:100%;min-height:58px;display:flex;align-items:center;gap:12px;padding:0 14px;border:1px solid #E6E3EC;border-radius:14px;background:#fff;font-size:15px;font-weight:500;color:#17151F;cursor:pointer;text-align:left}
+.opt:hover{border-color:#B9B2DD}.opt.on{border-color:#4B3BAF;background:#F3F1FC}
+.radio{width:20px;height:20px;border-radius:50%;border:2px solid #8E89A6;flex:0 0 20px}
+.opt.on .radio{border:6px solid #4B3BAF}
+.status-on{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#E3F3EA;color:#155C39;font-size:12px;font-weight:600;white-space:nowrap}
+.status-off{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#FBEBDD;color:#7A3F09;font-size:12px;font-weight:600;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.day{min-height:104px;background:#fff;padding:8px;display:flex;flex-direction:column;gap:4px}
+.day.blank{background:#FAF9F7}
+.day.today .dnum{background:#4B3BAF;color:#fff}
+.dnum{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#3A3748}
+.evchip{border:none;border-radius:6px;background:#EFEDF7;color:#2E2470;font-size:12px;font-weight:600;padding:5px 6px;text-align:left;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;width:100%}
+.evchip.reg{background:#4B3BAF;color:#fff}
+.row-link{width:100%;display:flex;align-items:center;gap:12px;padding:10px;border:none;border-radius:12px;background:transparent;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.row-link:hover{background:#F5F4FA}
+</style>
+</helmet>
+
+<div class="gd" style="min-height: 100vh; position: relative; background: #F7F6F3; font-family: Inter, system-ui, sans-serif; color: #17151F">
+
+<!-- ================= PROFILE SETUP (Task 1) ================= -->
+<sc-if value="{{isOnboard}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh">
+  <div style="flex: 1 1 440px; background: #EFEDF7; display: flex; flex-direction: column; padding: 40px 48px 0; gap: 28px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#4B3BAF"></rect><circle cx="18" cy="18" r="9" fill="none" stroke="#fff" stroke-width="2.5"></circle><circle cx="18" cy="9" r="3.2" fill="#F2C14E"></circle><circle cx="25.8" cy="22.5" r="3.2" fill="#E8875B"></circle><circle cx="10.2" cy="22.5" r="3.2" fill="#8FE0B2"></circle></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #17151F">GradCircle</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 460px">
+      <h1 style="font-size: 40px; line-height: 1.1">Find your people at UW, beyond the undergrad crowd.</h1>
+      <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #3F3C52">Grad-focused clubs and events, officer-verified info, and one calendar for everything you sign up for.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 15px; color: #2B2838"><span class="status-on"><span class="dot"></span>Active</span>Know which clubs are still running</div>
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 15px; color: #2B2838"><span class="tag">Grad students only</span>Events made for grad and professional students</div>
+    </div>
+    <div class="cv cv-hero" style="flex: 1; min-height: 300px; margin: 0 -48px; background-position: 85% bottom; background-size: auto 100%" role="img" aria-label="Illustration of students gathering on a campus plaza"></div>
+  </div>
+
+  <div style="flex: 1.2 1 560px; display: flex; justify-content: center; padding: 48px 32px">
+    <div style="width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 26px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <span style="font-size: 13px; font-weight: 600; color: #4B3BAF; letter-spacing: .04em; text-transform: uppercase">{{onboardKicker}}</span>
+        <sc-if value="{{profileDone}}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost" onClick="{{cancelEdit}}">Cancel</button></sc-if>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h2 style="font-size: 30px">{{onboardTitle}}</h2>
+        <p style="margin: 0; font-size: 15px; color: #55526A">Signed in with your UW NetID. We use this to recommend clubs and events; change it any time.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+        <div>
+          <label class="label" for="gd-name">Preferred name</label>
+          <input id="gd-name" class="field" placeholder="e.g. Alex" value="{{name}}" onChange="{{onName}}">
+        </div>
+        <div>
+          <label class="label" for="gd-program">Department / program</label>
+          <select id="gd-program" class="field" value="{{program}}" onChange="{{onProgram}}">
+            <option value="">Choose your program</option>
+            <option value="Human Centered Design &amp; Engineering">Human Centered Design &amp; Engineering</option>
+            <option value="Computer Science &amp; Engineering">Computer Science &amp; Engineering</option>
+            <option value="Information School">Information School</option>
+            <option value="Evans School of Public Policy">Evans School of Public Policy</option>
+            <option value="Public Health">Public Health</option>
+            <option value="Bioengineering">Bioengineering</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 28px">
+        <div>
+          <span class="label">Degree</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{degrees}}" as="d" hint-placeholder-count="3"><button class="chip {{d.cls}}" aria-pressed="{{d.pressed}}" onClick="{{d.pick}}">{{d.name}}</button></sc-for>
+          </div>
+        </div>
+        <div>
+          <span class="label">Year in program</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{years}}" as="y" hint-placeholder-count="4"><button class="chip {{y.cls}}" aria-pressed="{{y.pressed}}" onClick="{{y.pick}}">{{y.name}}</button></sc-for>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="label">When are you usually free? <span style="font-weight: 400; color: #5F5C6E">We’ll show which club meetings fit your schedule</span></span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{freeOpts}}" as="f" hint-placeholder-count="4"><button class="chip {{f.cls}}" aria-pressed="{{f.pressed}}" onClick="{{f.toggle}}">{{f.name}}</button></sc-for>
+        </div>
+      </div>
+      <div>
+        <span class="label">What are you interested in? <span style="font-weight: 400; color: #5F5C6E">Pick at least one</span></span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{interests}}" as="i" hint-placeholder-count="10"><button class="chip {{i.cls}}" aria-pressed="{{i.pressed}}" onClick="{{i.toggle}}">{{i.name}}</button></sc-for>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 6px">
+        <button class="btn btn-primary" style="min-width: 200px; min-height: 50px" disabled="{{saveDisabled}}" onClick="{{saveProfile}}">{{saveLabel}}</button>
+        <sc-if value="{{saveDisabled}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: #5F5C6E">Add your name and at least one interest to continue.</span></sc-if>
+      </div>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ================= APP SHELL ================= -->
+<sc-if value="{{isApp}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh">
+
+  <!-- Sidebar -->
+  <aside style="flex: 1 1 232px; background: #fff; border-right: 1px solid #E6E3EC; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+      <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#4B3BAF"></rect><circle cx="18" cy="18" r="9" fill="none" stroke="#fff" stroke-width="2.5"></circle><circle cx="18" cy="9" r="3.2" fill="#F2C14E"></circle><circle cx="25.8" cy="22.5" r="3.2" fill="#E8875B"></circle><circle cx="10.2" cy="22.5" r="3.2" fill="#8FE0B2"></circle></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">GradCircle</span>
+    </div>
+    <nav aria-label="Main" style="display: flex; flex-direction: column; gap: 4px">
+      <button class="nav {{navHome}}" onClick="{{goHome}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Discover</button>
+      <button class="nav {{navClubs}}" onClick="{{goClubs}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M15 14.6c2.8-.3 5 1.3 6 4.9"></path></svg>Clubs</button>
+      <button class="nav {{navCal}}" onClick="{{goCalendar}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>My calendar<sc-if value="{{hasCalCount}}" hint-placeholder-val="{{ false }}"><span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 11px; background: #4B3BAF; color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center">{{calCount}}</span></sc-if></button>
+      <button class="nav {{navProfile}}" onClick="{{goProfile}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Profile</button>
+    </nav>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 12px; font-weight: 600; color: #5F5C6E; text-transform: uppercase; letter-spacing: .05em; padding: 0 12px">Following</span>
+      <sc-if value="{{noFollowing}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: #5F5C6E; padding: 4px 12px; line-height: 1.4">Clubs you follow show up here.</span></sc-if>
+      <sc-for list="{{followingList}}" as="c" hint-placeholder-count="0">
+        <button class="nav" style="font-size: 14px" onClick="{{c.open}}"><span class="av av-{{c.color}}" style="width: 26px; height: 26px; border-radius: 8px; font-size: 10px">{{c.abbr2}}</span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{c.short}}</span></button>
+      </sc-for>
+    </div>
+    <p style="margin-top: auto; margin-bottom: 0; font-size: 11px; line-height: 1.45; color: #5F5C6E; padding: 0 12px">Prototype for usability testing. Org names are real UW RSOs; events, officers and statuses are sample data.</p>
+  </aside>
+
+  <!-- Main column -->
+  <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column">
+    <header style="display: flex; align-items: center; gap: 16px; padding: 16px 32px; border-bottom: 1px solid #E6E3EC; background: #F7F6F3; flex-wrap: wrap">
+      <div style="position: relative; flex: 1 1 320px; max-width: 520px">
+        <label for="gd-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search clubs</label>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F5C6E" stroke-width="2" style="position: absolute; left: 14px; top: 14px" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input id="gd-search" class="field" style="padding-left: 42px; background: #fff" placeholder="Search clubs by name or interest" value="{{search}}" onChange="{{onSearch}}">
+      </div>
+      <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+        <button class="btn btn-ghost" style="padding: 0 6px; gap: 10px; color: #17151F" onClick="{{goProfile}}" aria-label="Your profile"><span class="av av-violet" style="width: 36px; height: 36px; border-radius: 50%; font-size: 14px">{{initials}}</span><span style="font-size: 14px; font-weight: 600">{{firstName}}</span></button>
+      </div>
+    </header>
+
+    <main style="padding: 28px 32px 56px; width: 100%; max-width: 1240px">
+
+    <!-- ===== DISCOVER (Task 2 entry) ===== -->
+    <sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 28px">
+      <section class="hero-banner" style="border-radius: 24px; min-height: 280px; padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 14px">
+        <span style="font-size: 15px; font-weight: 600; color: #4B3BAF">Hi {{firstName}}, welcome back</span>
+        <h1 style="font-size: 36px; line-height: 1.12; max-width: 460px">Find your people beyond the undergrad crowd.</h1>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3F3C52; max-width: 430px">Grad-focused events this month, picked from your interests and checked by club officers.</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px">
+          <button class="btn btn-primary" onClick="{{goClubs}}">Browse clubs</button>
+          <button class="btn btn-secondary" onClick="{{goCalendar}}">Open my calendar</button>
+        </div>
+      </section>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+        <section style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <h2 style="font-size: 24px">Upcoming events</h2>
+              <sc-if value="{{isForYou}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; color: #55526A">Based on: {{interestSummary}}</span></sc-if>
+            </div>
+            <div style="display: flex; gap: 4px; padding: 4px; background: #ECEAF2; border-radius: 12px" role="tablist" aria-label="Event filter">
+              <button class="seg {{segForYou}}" role="tab" aria-selected="{{segForYouSel}}" onClick="{{feedForYou}}">For you</button>
+              <button class="seg {{segWeek}}" role="tab" aria-selected="{{segWeekSel}}" onClick="{{feedWeek}}">This week</button>
+              <button class="seg {{segAll}}" role="tab" aria-selected="{{segAllSel}}" onClick="{{feedAll}}">All</button>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px">
+            <sc-for list="{{feed}}" as="e" hint-placeholder-count="6">
+              <button class="ecard" onClick="{{e.open}}">
+                <div class="cv cv-{{e.art}}" style="height: 132px; position: relative; width: 100%">
+                  <div class="datebadge"><span style="font-size: 11px; font-weight: 600; text-transform: uppercase">{{e.mon}}</span><span style="font-size: 22px; font-weight: 700; font-family: 'Space Grotesk', sans-serif">{{e.day}}</span></div>
+                  <sc-if value="{{e.isRegistered}}" hint-placeholder-val="{{ false }}"><span class="tag tag-green" style="position: absolute; right: 12px; top: 12px">Registered</span></sc-if>
+                </div>
+                <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; width: 100%">
+                  <div style="display: flex; align-items: center; gap: 8px"><span class="av av-{{e.color}}" style="width: 24px; height: 24px; border-radius: 7px; font-size: 9px">{{e.abbr2}}</span><span style="font-size: 13px; color: #55526A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{e.clubShort}}</span></div>
+                  <span style="font-size: 16px; font-weight: 600; line-height: 1.3">{{e.title}}</span>
+                  <span style="font-size: 13px; color: #55526A">{{e.dow}} · {{e.time}} · {{e.placeShort}}</span>
+                  <span style="font-size: 13px; font-weight: 600; color: #7A3F09">{{e.deadline}}</span>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px">
+                    <sc-if value="{{e.gradOnly}}" hint-placeholder-val="{{ true }}"><span class="tag">Grad students only</span></sc-if>
+                    <sc-if value="{{e.firstTimer}}" hint-placeholder-val="{{ true }}"><span class="tag tag-green">Newcomers welcome</span></sc-if>
+                  </div>
+                </div>
+              </button>
+            </sc-for>
+          </div>
+        </section>
+
+        <aside style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 18px">
+          <div class="panel" style="padding: 18px">
+            <h3 style="font-size: 17px; margin-bottom: 10px">This week on campus</h3>
+            <div style="display: flex; flex-direction: column">
+              <sc-for list="{{thisWeek}}" as="e" hint-placeholder-count="4">
+                <button class="row-link" onClick="{{e.open}}">
+                  <div style="width: 44px; text-align: center; flex: 0 0 44px"><div style="font-size: 11px; font-weight: 600; color: #4B3BAF; text-transform: uppercase">{{e.dow}}</div><div style="font-size: 18px; font-weight: 700; font-family: 'Space Grotesk', sans-serif">{{e.day}}</div></div>
+                  <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 14px; font-weight: 600; line-height: 1.3">{{e.title}}</span><span style="font-size: 12px; color: #55526A">{{e.time}}</span></div>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== CLUBS DIRECTORY (Task 5 entry) ===== -->
+    <sc-if value="{{isClubs}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h1 style="font-size: 30px">Find clubs</h1>
+        <p style="margin: 0; font-size: 15px; color: #55526A">Every club shows its purpose, whether it’s active, and when its info was last updated.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+        <div style="display: flex; gap: 4px; padding: 4px; background: #ECEAF2; border-radius: 12px" role="tablist" aria-label="Organization type">
+          <sc-for list="{{audTabs}}" as="a" hint-placeholder-count="3"><button class="seg {{a.cls}}" role="tab" aria-selected="{{a.pressed}}" onClick="{{a.pick}}">{{a.name}}</button></sc-for>
+        </div>
+        <button class="chip {{fActiveCls}}" aria-pressed="{{fActivePressed}}" onClick="{{toggleActive}}">Active only</button>
+        <button class="chip {{fFitCls}}" aria-pressed="{{fFitPressed}}" onClick="{{toggleFit}}">Fits my schedule</button>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <span style="font-size: 14px; color: #55526A">{{clubCount}}</span>
+        <sc-if value="{{hasSearch}}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost" onClick="{{clearSearch}}">Clear search “{{search}}”</button></sc-if>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px">
+        <sc-for list="{{clubList}}" as="c" hint-placeholder-count="6">
+          <button class="ecard" onClick="{{c.open}}">
+            <div class="cv cv-{{c.art}}" style="height: 110px; width: 100%"></div>
+            <div style="padding: 0 18px 18px; display: flex; flex-direction: column; gap: 10px; width: 100%; flex: 1">
+              <div style="display: flex; align-items: flex-end; justify-content: space-between; margin-top: -26px">
+                <span class="av av-{{c.color}}" style="width: 56px; height: 56px; font-size: 15px; border: 3px solid #fff">{{c.abbr2}}</span>
+                <sc-if value="{{c.active}}" hint-placeholder-val="{{ true }}"><span class="status-on"><span class="dot"></span>Active</span></sc-if>
+                <sc-if value="{{c.inactive}}" hint-placeholder-val="{{ false }}"><span class="status-off"><span class="dot"></span>Inactive</span></sc-if>
+              </div>
+              <span style="font-size: 17px; font-weight: 600; line-height: 1.3">{{c.name}}</span>
+              <span style="font-size: 14px; color: #33303F; line-height: 1.45">{{c.purpose}}</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                <span class="tag">{{c.audLabel}}</span>
+                <sc-if value="{{c.fits}}" hint-placeholder-val="{{ false }}"><span class="tag tag-green">Fits your schedule</span></sc-if>
+                <sc-if value="{{c.isFollowing}}" hint-placeholder-val="{{ false }}"><span class="tag tag-green">Following</span></sc-if>
+              </div>
+              <span style="font-size: 13px; color: #55526A">{{c.meets}}</span>
+              <span style="font-size: 12px; color: #5F5C6E; margin-top: auto; padding-top: 6px">{{c.freshness}}</span>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+      <sc-if value="{{noClubs}}" hint-placeholder-val="{{ false }}">
+        <div class="panel" style="padding: 40px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center">
+          <span style="font-size: 16px; font-weight: 600">No clubs match</span>
+          <span style="font-size: 14px; color: #55526A">Try a different search or clear your filters.</span>
+          <button class="btn btn-secondary" onClick="{{resetFilters}}">Clear all filters</button>
+        </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- ===== CLUB DETAIL (Tasks 4, 5, 6) ===== -->
+    <sc-if value="{{isClub}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <button class="btn btn-ghost" style="align-self: flex-start; padding-left: 4px" onClick="{{back}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Back</button>
+      <div class="panel" style="overflow: hidden">
+        <div class="cv cv-{{club.art}}" style="height: 200px"></div>
+        <div style="padding: 0 28px 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between">
+          <div style="display: flex; gap: 18px; align-items: flex-end; flex-wrap: wrap">
+            <span class="av av-{{club.color}}" style="width: 96px; height: 96px; border-radius: 24px; font-size: 24px; border: 4px solid #fff; margin-top: -48px">{{club.abbr2}}</span>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <h1 style="font-size: 28px; line-height: 1.15">{{club.name}}</h1>
+              <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+                <sc-if value="{{clubActive}}" hint-placeholder-val="{{ true }}"><span class="status-on"><span class="dot"></span>Active</span></sc-if>
+                <sc-if value="{{clubInactive}}" hint-placeholder-val="{{ false }}"><span class="status-off"><span class="dot"></span>Inactive</span></sc-if>
+                <span style="font-size: 13px; color: #55526A">{{club.freshness}}</span>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <sc-if value="{{clubNotFollowing}}" hint-placeholder-val="{{ true }}">
+              <button class="btn btn-primary" onClick="{{openFollow}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>{{followBtnLabel}}</button>
+            </sc-if>
+            <sc-if value="{{clubFollowing}}" hint-placeholder-val="{{ false }}">
+              <button class="btn btn-done" onClick="{{openFollow}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Following · {{clubFollowPref}}</button>
+            </sc-if>
+            <button class="btn btn-secondary" disabled="{{clubInactive}}" onClick="{{messageAll}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>Message officers</button>
+          </div>
+        </div>
+      </div>
+
+      <sc-if value="{{clubInactive}}" hint-placeholder-val="{{ false }}">
+        <div style="background: #FBEBDD; border-radius: 16px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A3F09" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
+          <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 600; color: #5C2F06">This club isn’t running right now</span><span style="font-size: 14px; line-height: 1.5; color: #5C2F06">No events or officer updates since {{club.lastActive}}. Officer positions are vacant, so messages can’t be delivered. Follow it to hear if it restarts, or try a similar club below.</span></div>
+        </div>
+      </sc-if>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+        <div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+          <div class="panel" style="padding: 22px 24px">
+            <span style="font-size: 12px; font-weight: 600; color: #4B3BAF; text-transform: uppercase; letter-spacing: .05em">Purpose</span>
+            <p style="margin: 6px 0 0; font-size: 18px; line-height: 1.45; font-weight: 500; color: #17151F">{{club.purpose}}</p>
+            <p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #33303F">{{club.about}}</p>
+          </div>
+
+          <div class="panel" style="padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+            <h2 style="font-size: 19px">How to join</h2>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+              <div><span class="label">Who can join</span><span style="font-size: 14px; line-height: 1.5; color: #33303F">{{club.who}}</span></div>
+              <div><span class="label">Membership requirements</span><span style="font-size: 14px; line-height: 1.5; color: #33303F">{{club.requirements}}</span></div>
+            </div>
+            <div>
+              <span class="label">Steps</span>
+              <ol style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; color: #33303F"><sc-for list="{{clubSteps}}" as="st" hint-placeholder-count="2"><li>{{st}}</li></sc-for></ol>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B3BAF" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg><span>Contact: <strong>{{club.contact}}</strong></span></div>
+          </div>
+
+          <div class="panel" style="padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+            <h2 style="font-size: 19px">Activities &amp; time commitment</h2>
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B3BAF" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span><strong>Expected commitment:</strong> {{club.commitment}}</span></div>
+            <div>
+              <span class="label">Ways to take part</span>
+              <ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; color: #33303F"><sc-for list="{{clubWays}}" as="w" hint-placeholder-count="3"><li>{{w}}</li></sc-for></ul>
+            </div>
+          </div>
+
+          <sc-if value="{{clubActive}}" hint-placeholder-val="{{ true }}">
+            <div class="panel" style="padding: 22px 24px">
+              <h2 style="font-size: 19px; margin-bottom: 12px">Upcoming events</h2>
+              <sc-if value="{{noClubEvents}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #55526A">No events posted yet this quarter. Follow the club to hear when one is added.</p></sc-if>
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <sc-for list="{{clubEvents}}" as="e" hint-placeholder-count="2">
+                  <button class="ecard" style="flex-direction: row; align-items: stretch" onClick="{{e.open}}">
+                    <div class="cv cv-{{e.art}}" style="width: 140px; flex: 0 0 140px; min-height: 96px"></div>
+                    <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; justify-content: center">
+                      <span style="font-size: 13px; font-weight: 600; color: #4B3BAF">{{e.dateLong}}</span>
+                      <span style="font-size: 16px; font-weight: 600">{{e.title}}</span>
+                      <span style="font-size: 13px; color: #55526A">{{e.time}} · {{e.placeShort}} · {{e.deadline}}</span>
+                    </div>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{clubInactive}}" hint-placeholder-val="{{ false }}">
+            <div class="panel" style="padding: 22px 24px">
+              <h2 style="font-size: 19px; margin-bottom: 12px">Similar active clubs</h2>
+              <div style="display: flex; flex-direction: column">
+                <sc-for list="{{similar}}" as="c" hint-placeholder-count="2">
+                  <button class="row-link" onClick="{{c.open}}"><span class="av av-{{c.color}}" style="width: 40px; height: 40px; font-size: 12px">{{c.abbr2}}</span><span style="flex: 1; font-size: 15px; font-weight: 600">{{c.name}}</span><span class="status-on"><span class="dot"></span>Active</span></button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 20px">
+          <div class="panel" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+            <h2 style="font-size: 17px">Meeting time</h2>
+            <span style="font-size: 15px; font-weight: 600">{{club.meets}}</span>
+            <sc-if value="{{clubFits}}" hint-placeholder-val="{{ true }}"><span class="tag tag-green" style="align-self: flex-start">Fits when you’re usually free</span></sc-if>
+            <sc-if value="{{clubNoFit}}" hint-placeholder-val="{{ false }}"><span class="tag tag-gold" style="align-self: flex-start">Outside your usual free time</span></sc-if>
+            <span style="font-size: 12px; color: #5F5C6E">Your free time: {{freeSummary}}</span>
+          </div>
+          <div class="panel" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+            <h2 style="font-size: 17px">Recent activity</h2>
+            <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 26px; font-weight: 700; font-family: 'Space Grotesk', sans-serif">{{club.recentCount}}</span><span style="font-size: 14px; color: #55526A">events in the last 30 days</span></div>
+            <span style="font-size: 14px; color: #33303F">Last event: {{club.lastEvent}}</span>
+            <span style="font-size: 14px; color: #33303F">{{club.members}} members</span>
+            <span style="font-size: 12px; color: #5F5C6E">{{club.freshness}}</span>
+          </div>
+          <div class="panel" style="padding: 20px">
+            <h2 style="font-size: 17px; margin-bottom: 4px">{{club.officerHeading}}</h2>
+            <p style="margin: 0 0 12px; font-size: 13px; color: #55526A; line-height: 1.4">{{club.officerNote}}</p>
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <sc-for list="{{officers}}" as="o" hint-placeholder-count="2">
+                <div style="display: flex; align-items: center; gap: 12px">
+                  <span class="av av-sky" style="width: 42px; height: 42px; border-radius: 50%; font-size: 14px">{{o.initials}}</span>
+                  <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 600">{{o.name}}</span><span style="font-size: 13px; color: #55526A">{{o.role}}</span></div>
+                  <button class="btn btn-secondary" style="padding: 0 12px; font-size: 14px" aria-label="{{o.aria}}" onClick="{{o.message}}">Message</button>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <sc-if value="{{clubActive}}" hint-placeholder-val="{{ true }}">
+            <div class="panel" style="padding: 20px; display: flex; flex-direction: column; gap: 8px">
+              <h2 style="font-size: 17px">Stay connected</h2>
+              <span style="font-size: 14px; line-height: 1.5; color: #33303F">{{club.recurring}}</span>
+              <span style="font-size: 13px; color: #55526A; line-height: 1.4">Follow the club to get new events and reminders after you attend.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== EVENT DETAIL (Tasks 2, 3) ===== -->
+    <sc-if value="{{isEvent}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <button class="btn btn-ghost" style="align-self: flex-start; padding-left: 4px" onClick="{{back}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Back</button>
+      <div class="cv cv-{{ev.art}}" style="height: 260px; border-radius: 22px" role="img" aria-label="Event cover illustration"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+        <div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; gap: 6px; flex-wrap: wrap">
+              <sc-if value="{{ev.gradOnly}}" hint-placeholder-val="{{ true }}"><span class="tag">Grad students only</span></sc-if>
+              <sc-for list="{{evTags}}" as="t" hint-placeholder-count="2"><span class="tag">{{t}}</span></sc-for>
+            </div>
+            <h1 style="font-size: 34px; line-height: 1.15">{{ev.title}}</h1>
+            <button class="row-link" style="padding: 8px; margin-left: -8px; width: auto; align-self: flex-start" onClick="{{openEvClub}}">
+              <span class="av av-{{ev.color}}" style="width: 44px; height: 44px; font-size: 13px">{{ev.abbr2}}</span>
+              <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #55526A">Hosted by</span><span style="font-size: 15px; font-weight: 600; color: #3A2C9C">{{ev.clubName}}</span></span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3A2C9C" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+            </button>
+          </div>
+          <div class="panel" style="padding: 22px 24px">
+            <h2 style="font-size: 19px; margin-bottom: 10px">About this event</h2>
+            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #33303F">{{ev.desc}}</p>
+          </div>
+          <div class="panel" style="padding: 22px 24px; display: flex; flex-direction: column; gap: 10px">
+            <h2 style="font-size: 19px">What to expect at your first event</h2>
+            <sc-if value="{{ev.firstTimer}}" hint-placeholder-val="{{ true }}"><span class="tag tag-green" style="align-self: flex-start">Newcomers and first-timers welcome</span></sc-if>
+            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #33303F">{{ev.newcomers}}</p>
+          </div>
+          <div class="panel" style="padding: 18px 24px; display: flex; align-items: center; gap: 12px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B3BAF" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"></path><path d="M18 3v4h-4M6 21v-4h4"></path></svg>
+            <span style="font-size: 14px; color: #33303F"><strong>Come back again:</strong> {{ev.clubRecurring}}</span>
+          </div>
+        </div>
+
+        <div class="panel" style="flex: 1 1 320px; padding: 22px; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 20px">
+          <div style="display: flex; gap: 12px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B3BAF" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{ev.dateLong}}</span><span style="font-size: 14px; color: #55526A">{{ev.time}}</span></div>
+          </div>
+          <div style="display: flex; gap: 12px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B3BAF" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
+            <span style="font-size: 15px; line-height: 1.4">{{ev.place}}</span>
+          </div>
+          <div style="display: flex; gap: 12px; align-items: center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B3BAF" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path></svg>
+            <span style="font-size: 15px">{{ev.spots}} · {{ev.cost}}</span>
+          </div>
+          <div style="display: flex; gap: 12px; align-items: center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A3F09" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            <span style="font-size: 15px; font-weight: 600; color: #7A3F09">{{ev.deadline}}</span>
+          </div>
+          <div style="height: 1px; background: #EEECF2"></div>
+          <sc-if value="{{evNotRegistered}}" hint-placeholder-val="{{ true }}">
+            <button class="btn btn-primary" style="width: 100%; min-height: 50px" onClick="{{register}}">Register</button>
+          </sc-if>
+          <sc-if value="{{evRegistered}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <div class="btn btn-done" style="width: 100%; min-height: 50px; cursor: default"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>You’re registered</div>
+              <button class="btn btn-ghost" style="font-size: 13px; min-height: 36px" onClick="{{unregister}}">Cancel registration</button>
+            </div>
+          </sc-if>
+          <button class="btn btn-secondary" style="width: 100%" onClick="{{openCal}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M12 13v5M9.5 15.5h5"></path></svg>{{calBtnLabel}}</button>
+          <sc-if value="{{evOnCal}}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 13px; color: #155C39; display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Saved to {{evCalLabel}}</span>
+          </sc-if>
+          <span style="font-size: 12px; color: #5F5C6E">Details confirmed by club officers · {{ev.updated}}</span>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== MY CALENDAR (Task 3 check) ===== -->
+    <sc-if value="{{isCalendar}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <h1 style="font-size: 30px">My calendar</h1>
+          <p style="margin: 0; font-size: 15px; color: #55526A">Events you registered for or saved. Time or room changes from organizers update automatically.</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px">
+          <button class="btn btn-secondary" style="width: 44px; padding: 0" aria-label="Previous month" disabled="{{isNov}}" onClick="{{prevMonth}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+          <span style="font-size: 17px; font-weight: 600; min-width: 140px; text-align: center; font-family: 'Space Grotesk', sans-serif">{{monthLabel}}</span>
+          <button class="btn btn-secondary" style="width: 44px; padding: 0" aria-label="Next month" disabled="{{isDec}}" onClick="{{nextMonth}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+        <div style="flex: 999 1 560px; min-width: 0; overflow-x: auto">
+          <div style="min-width: 560px; border: 1px solid #E6E3EC; border-radius: 18px; overflow: hidden; background: #E6E3EC">
+            <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: #E6E3EC">
+              <div style="background: #F3F2F7; padding: 10px; font-size: 12px; font-weight: 600; color: #55526A">Sun</div>
+              <div style="background: #F3F2F7; padding: 10px; font-size: 12px; font-weight: 600; color: #55526A">Mon</div>
+              <div style="background: #F3F2F7; padding: 10px; font-size: 12px; font-weight: 600; color: #55526A">Tue</div>
+              <div style="background: #F3F2F7; padding: 10px; font-size: 12px; font-weight: 600; color: #55526A">Wed</div>
+              <div style="background: #F3F2F7; padding: 10px; font-size: 12px; font-weight: 600; color: #55526A">Thu</div>
+              <div style="background: #F3F2F7; padding: 10px; font-size: 12px; font-weight: 600; color: #55526A">Fri</div>
+              <div style="background: #F3F2F7; padding: 10px; font-size: 12px; font-weight: 600; color: #55526A">Sat</div>
+              <sc-for list="{{cells}}" as="d" hint-placeholder-count="35">
+                <div class="day {{d.cls}}">
+                  <span class="dnum">{{d.num}}</span>
+                  <sc-for list="{{d.chips}}" as="c" hint-placeholder-count="0"><button class="evchip {{c.cls}}" onClick="{{c.open}}" title="{{c.title}}">{{c.title}}</button></sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display: flex; gap: 16px; margin-top: 10px; font-size: 12px; color: #55526A">
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #4B3BAF"></span>Registered</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #EFEDF7; border: 1px solid #CFCBE0"></span>Saved</span>
+          </div>
+        </div>
+        <aside class="panel" style="flex: 1 1 300px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="font-size: 17px">Coming up</h2>
+          <sc-if value="{{calEmpty}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+              <span style="font-size: 14px; color: #55526A; line-height: 1.45">Nothing saved yet. Register for an event or add one to your calendar and it shows up here.</span>
+              <button class="btn btn-secondary" onClick="{{goHome}}">Browse events</button>
+            </div>
+          </sc-if>
+          <sc-for list="{{calItems}}" as="e" hint-placeholder-count="2">
+            <div style="border: 1px solid #EEECF2; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+              <button class="row-link" style="padding: 0" onClick="{{e.open}}">
+                <div class="cv cv-{{e.art}}" style="width: 52px; height: 52px; border-radius: 12px; flex: 0 0 52px"></div>
+                <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 12px; font-weight: 600; color: #4B3BAF">{{e.dow}}, {{e.mon}} {{e.day}} · {{e.time}}</span><span style="font-size: 14px; font-weight: 600; line-height: 1.3">{{e.title}}</span></div>
+              </button>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+                <sc-if value="{{e.isRegistered}}" hint-placeholder-val="{{ true }}"><span class="tag tag-green">Registered</span></sc-if>
+                <sc-if value="{{e.onCal}}" hint-placeholder-val="{{ false }}"><span class="tag">{{e.calLabel}}</span></sc-if>
+                <sc-if value="{{e.notOnCal}}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost" style="min-height: 32px; font-size: 13px; padding: 0 8px" onClick="{{e.addCal}}">+ Add to my calendar app</button></sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </aside>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== PROFILE ===== -->
+    <sc-if value="{{isProfile}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <div class="panel" style="flex: 1 1 320px; overflow: hidden">
+        <div class="cv cv-hero" style="height: 110px; background-position: 80% 60%"></div>
+        <div style="padding: 0 24px 24px; display: flex; flex-direction: column; gap: 14px">
+          <span class="av av-violet" style="width: 84px; height: 84px; border-radius: 50%; font-size: 28px; border: 4px solid #fff; margin-top: -42px">{{initials}}</span>
+          <div style="display: flex; flex-direction: column; gap: 4px"><h1 style="font-size: 24px">{{name}}</h1><span style="font-size: 14px; color: #55526A; line-height: 1.4">{{programLine}}</span><span style="font-size: 13px; color: #55526A">Usually free: {{freeSummary}}</span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{myInterests}}" as="t" hint-placeholder-count="3"><span class="tag" style="height: 28px; padding: 0 11px; font-size: 13px">{{t}}</span></sc-for></div>
+          <button class="btn btn-secondary" onClick="{{editProfile}}">Edit profile</button>
+        </div>
+      </div>
+      <div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <div class="panel" style="padding: 22px 24px">
+          <h2 style="font-size: 19px; margin-bottom: 10px">Clubs you follow</h2>
+          <sc-if value="{{noFollowing}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 14px; color: #55526A">You aren’t following any clubs yet.</p></sc-if>
+          <sc-for list="{{followingList}}" as="c" hint-placeholder-count="0">
+            <button class="row-link" onClick="{{c.open}}"><span class="av av-{{c.color}}" style="width: 40px; height: 40px; font-size: 12px">{{c.abbr2}}</span><span style="flex: 1; font-size: 15px; font-weight: 600">{{c.name}}</span><span style="font-size: 13px; color: #55526A">{{c.pref}}</span></button>
+          </sc-for>
+        </div>
+        <div class="panel" style="padding: 22px 24px">
+          <h2 style="font-size: 19px; margin-bottom: 10px">Your registrations</h2>
+          <sc-if value="{{noRegs}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 14px; color: #55526A">No upcoming registrations.</p></sc-if>
+          <sc-for list="{{regList}}" as="e" hint-placeholder-count="0">
+            <button class="row-link" onClick="{{e.open}}"><div class="cv cv-{{e.art}}" style="width: 44px; height: 44px; border-radius: 10px; flex: 0 0 44px"></div><span style="flex: 1; font-size: 15px; font-weight: 600">{{e.title}}</span><span style="font-size: 13px; color: #55526A">{{e.mon}} {{e.day}}</span></button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    </main>
+  </div>
+</div>
+</sc-if>
+
+<!-- ================= MODAL: ADD TO CALENDAR ================= -->
+<sc-if value="{{modalCal}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 24px">
+  <button aria-label="Close" onClick="{{closeModal}}" style="position: absolute; inset: 0; border: none; background: rgba(23,21,31,.45); cursor: pointer"></button>
+  <div role="dialog" aria-label="Add to calendar" style="position: relative; width: 100%; max-width: 460px; background: #F7F6F3; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start"><h2 style="font-size: 22px">Add to calendar</h2><button class="btn btn-ghost" style="width: 40px; padding: 0" aria-label="Close dialog" onClick="{{closeModal}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+    <p style="margin: 0 0 6px; font-size: 14px; color: #55526A">{{ev.title}} · {{ev.dow}}, {{ev.mon}} {{ev.day}}</p>
+    <sc-for list="{{calOptions}}" as="o" hint-placeholder-count="4">
+      <button class="opt {{o.cls}}" onClick="{{o.pick}}"><span class="radio"></span><span style="flex: 1; display: flex; flex-direction: column"><span>{{o.name}}</span><span style="font-size: 12px; color: #55526A; font-weight: 400">{{o.note}}</span></span></button>
+    </sc-for>
+    <sc-if value="{{evOnCal}}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost" onClick="{{removeCal}}">Remove from calendar</button></sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- ================= MODAL: FOLLOW (Task 4) ================= -->
+<sc-if value="{{modalFollow}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 24px">
+  <button aria-label="Close" onClick="{{closeModal}}" style="position: absolute; inset: 0; border: none; background: rgba(23,21,31,.45); cursor: pointer"></button>
+  <div role="dialog" aria-label="Get updates" style="position: relative; width: 100%; max-width: 480px; background: #F7F6F3; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; gap: 14px; align-items: center"><span class="av av-{{club.color}}" style="width: 48px; height: 48px; font-size: 13px">{{club.abbr2}}</span><h2 style="font-size: 20px; line-height: 1.25">Get updates from {{club.short}}</h2></div>
+    <p style="margin: 4px 0 6px; font-size: 14px; color: #55526A">Choose how you want to hear about new events and announcements.</p>
+    <sc-for list="{{followOptions}}" as="o" hint-placeholder-count="3">
+      <button class="opt {{o.cls}}" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}"><span class="radio"></span><span style="flex: 1; display: flex; flex-direction: column"><span>{{o.name}}</span><span style="font-size: 12px; color: #55526A; font-weight: 400">{{o.note}}</span></span></button>
+    </sc-for>
+    <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; flex-wrap: wrap">
+      <sc-if value="{{clubFollowing}}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost" style="margin-right: auto" onClick="{{unfollow}}">Stop getting updates</button></sc-if>
+      <button class="btn btn-secondary" onClick="{{closeModal}}">Cancel</button>
+      <button class="btn btn-primary" onClick="{{confirmFollow}}">{{followConfirmLabel}}</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ================= MODAL: MESSAGE OFFICERS (Task 6) ================= -->
+<sc-if value="{{modalMsg}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 24px">
+  <button aria-label="Close" onClick="{{closeModal}}" style="position: absolute; inset: 0; border: none; background: rgba(23,21,31,.45); cursor: pointer"></button>
+  <div role="dialog" aria-label="Message officers" style="position: relative; width: 100%; max-width: 560px; background: #F7F6F3; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+    <sc-if value="{{msgNotSent}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start"><h2 style="font-size: 22px">Message officers</h2><button class="btn btn-ghost" style="width: 40px; padding: 0" aria-label="Close dialog" onClick="{{closeModal}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+        <div style="background: #fff; border: 1px solid #E6E3EC; border-radius: 12px; padding: 12px 14px; display: flex; gap: 12px; align-items: center">
+          <span class="av av-{{club.color}}" style="width: 40px; height: 40px; font-size: 12px">{{club.abbr2}}</span>
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 600; color: #5F5C6E">To</span><span style="font-size: 15px; font-weight: 500">{{msgTo}} · {{club.short}}</span></div>
+        </div>
+        <div><label class="label" for="gd-subj">Subject</label><input id="gd-subj" class="field" value="{{msgSubject}}" onChange="{{onSubject}}"></div>
+        <div><label class="label" for="gd-body">Message</label><textarea id="gd-body" class="field" placeholder="Write your question for the officers…" value="{{msgBody}}" onChange="{{onBody}}"></textarea></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+          <span style="font-size: 13px; color: #55526A">Quick start:</span>
+          <button class="chip" onClick="{{tplEvents}}">Ask about this year’s events</button>
+          <button class="chip" onClick="{{tplJoin}}">How do I get involved?</button>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+          <span style="font-size: 12px; color: #55526A; max-width: 280px; line-height: 1.4">Replies go to your UW email and GradCircle inbox. Officers usually reply within 2 days.</span>
+          <button class="btn btn-primary" disabled="{{sendDisabled}}" onClick="{{sendMsg}}">Send message</button>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{msgSent}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 16px 8px">
+        <div style="width: 64px; height: 64px; border-radius: 50%; background: #E3F3EA; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#155C39" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></div>
+        <h2 style="font-size: 22px">Message sent</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #55526A">Sent to {{msgTo}} at {{club.short}}. You’ll get a notification and a UW email when they reply.</p>
+        <button class="btn btn-primary" onClick="{{closeModal}}">Done</button>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- ================= TOAST ================= -->
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; right: 24px; bottom: 24px; z-index: 30; max-width: 380px; background: #17151F; color: #fff; border-radius: 14px; padding: 14px 18px; font-size: 14px; line-height: 1.4; display: flex; gap: 10px; align-items: center; box-shadow: 0 10px 30px rgba(20,18,40,.25)">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FE0B2" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>
+  <span>{{toast}}</span>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startScreen":{"editor":"enum","options":["Profile setup","Home (profile filled in)"],"default":"Profile setup","section":"Test setup"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.INTERESTS = ['Research & academia', 'Career & networking', 'Social & mixers', 'Outdoors', 'Wellness', 'Tech & design', 'Arts & film', 'Cultural communities', 'Food & coffee', 'Advocacy & policy'];
+    this.DEGREES = ["Master's", 'PhD', 'Professional'];
+    this.YEARS = ['1st year', '2nd year', '3rd year', '4th+ year'];
+    this.FREE = [
+      { id: 'mornings', name: 'Weekday mornings' },
+      { id: 'afternoons', name: 'Weekday afternoons' },
+      { id: 'evenings', name: 'Weekday evenings' },
+      { id: 'weekends', name: 'Weekends' }
+    ];
+    const C = (o) => Object.assign({ status: 'active', aud: 'grad', contact: 'Officers listed on this page (use Message)', officerNote: 'Confirmed for this academic year.' }, o);
+    this.CLUBS = {
+      gpss: C({ id: 'gpss', name: 'Graduate and Professional Student Senate (GPSS)', short: 'GPSS', abbr2: 'GP', color: 'violet', art: 'social', updated: 'Oct 30, 2026 (18 days ago)',
+        purpose: 'Student government for UW grad and professional students; advocates for grad needs and funds grad RSO events.',
+        about: 'Beyond advocacy, GPSS hosts community nights and gives out event funding to grad clubs. A good first stop if you don’t know where to start.',
+        who: 'All UW Seattle graduate and professional students', requirements: 'None to attend events. Senators are chosen by each department.',
+        steps: ['Come to a community event, no sign-up needed', 'Ask your department about open senator seats', 'Join a committee if you want a bigger role'],
+        commitment: 'Events: drop in anytime. Senators: ~3 hrs every two weeks.', ways: ['Attend community nights', 'Serve as a department senator', 'Join a standing committee'],
+        meets: 'Every other Wed, 6:00–8:00 PM · HUB', slot: 'evenings', recentCount: 3, lastEvent: 'Nov 12 · Fall Town Hall', members: '18k+ represented',
+        recurring: 'Community nights happen every few weeks; senate meetings are open to observers.',
+        officers: [{ name: 'Taylor M.', role: 'President' }, { name: 'Rin S.', role: 'Director of Events' }] }),
+      hcdegsa: C({ id: 'hcdegsa', name: 'HCDE Graduate Student Association', short: 'HCDE GSA', abbr2: 'GSA', color: 'coral', art: 'career', updated: 'Nov 5, 2026 (12 days ago)',
+        purpose: 'Run by HCDE grad students to build social connections, mentorship and links to Seattle’s UX community.',
+        about: 'Expect portfolio nights, peer mentoring, affinity group meetups and outings around Seattle.',
+        who: 'HCDE master’s and PhD students; most events open to all grads', requirements: 'No dues. Join the mailing list to count as a member.',
+        steps: ['Follow the club here for updates', 'Come to a Friday social', 'Sign up for peer mentoring at the start of each quarter'],
+        commitment: '1–2 hrs a week if you attend socials; more if you join the board.', ways: ['Friday socials and coffee chats', 'Peer mentoring (mentor or mentee)', 'Portfolio review nights'],
+        meets: 'Fridays, 4:00–6:00 PM · Sieg Hall', slot: 'afternoons', recentCount: 4, lastEvent: 'Nov 13 · Coffee chat', members: 140,
+        recurring: 'Socials repeat every Friday afternoon during the quarter.',
+        officers: [{ name: 'Dani K.', role: 'President' }, { name: 'Omar H.', role: 'Community Relations' }] }),
+      peaks: C({ id: 'peaks', name: 'Peaks and Professors', short: 'Peaks and Professors', abbr2: 'P&P', color: 'teal', art: 'outdoors', updated: 'Oct 12, 2026 (36 days ago)',
+        purpose: 'Bridges academia and the outdoors with hikes where students explore trails alongside UW researchers.',
+        about: 'Each trip pairs a hike with a researcher who shares their work on the trail. Carpools and loaner gear available.',
+        who: 'All UW students; many trips are grad-only', requirements: 'Sign the club waiver once. Trips are free.',
+        steps: ['Sign the waiver (one time)', 'Register for a trip on its event page', 'Meet at Red Square for carpools'],
+        commitment: 'One Saturday morning per trip; go as often as you like.', ways: ['Join a day hike', 'Drive a carpool', 'Help plan a trip with a researcher'],
+        meets: 'Most Saturdays, 9:00 AM – 1:00 PM · Red Square', slot: 'weekends', recentCount: 2, lastEvent: 'Nov 7 · Cougar Mountain hike', members: 230,
+        recurring: 'Hikes run most Saturdays; the trip list updates every Monday.',
+        officerNote: 'New officer team for 2026–27. Club info and procedures were handed over from last year’s team in Sep 2026.',
+        officers: [{ name: 'Sam O.', role: 'President' }, { name: 'Lena P.', role: 'Trip Coordinator' }] }),
+      rad: C({ id: 'rad', name: 'Research After Dark (RAD) Networking', short: 'RAD Networking', abbr2: 'RAD', color: 'ink', art: 'research', updated: 'Nov 2, 2026 (15 days ago)',
+        purpose: 'Evening networking for grad students and postdocs from Fred Hutch, UW and Seattle Children’s.',
+        about: 'Low-key evening events where early-career researchers meet across institutions: trivia, workshops and career conversations.',
+        who: 'Grad students and postdocs at partner institutions', requirements: 'Free. RSVP for each event.',
+        steps: ['RSVP to an event here', 'Bring your UW ID', 'Join the mailing list at the event'],
+        commitment: 'About one evening a month.', ways: ['Monthly socials', 'Career workshops', 'Volunteer to help run events'],
+        meets: 'Monthly, Wed 7:00–9:00 PM · South Lake Union', slot: 'evenings', recentCount: 1, lastEvent: 'Oct 21 · Career panel', members: 300,
+        recurring: 'A new event every month, usually the third Wednesday.',
+        officers: [{ name: 'Elena R.', role: 'Organizer' }, { name: 'Ben A.', role: 'Organizer' }] }),
+      epsa: C({ id: 'epsa', name: 'Environmental Policy Student Association', short: 'EPSA', abbr2: 'EP', color: 'teal', art: 'policy', updated: 'Oct 15, 2026 (33 days ago)',
+        purpose: 'Connects Evans School and other grad students interested in environmental issues through panels and socials.',
+        about: 'Hosts panels with practitioners, social events and conversations about climate and environmental policy careers.',
+        who: 'Evans School students; open to grads from any program', requirements: 'None. Show up to any event.',
+        steps: ['Follow the club here', 'Attend a lunch panel', 'Ask officers about committee roles'],
+        commitment: '1 lunch hour every couple of weeks.', ways: ['Lunch panels', 'Socials', 'Organize a speaker event'],
+        meets: 'Every other Tue, 12:30–1:30 PM · Parrington Hall', slot: 'afternoons', recentCount: 2, lastEvent: 'Nov 3 · Water policy panel', members: 80,
+        recurring: 'Lunch panels run every other Tuesday.',
+        officers: [{ name: 'Maya C.', role: 'Co-chair' }, { name: 'Leo F.', role: 'Co-chair' }] }),
+      aliss: C({ id: 'aliss', name: 'Association of Library and Information Science Students (ALISS)', short: 'ALISS', abbr2: 'AL', color: 'sky', art: 'social', updated: 'Oct 26, 2026 (22 days ago)',
+        purpose: 'Community for iSchool library and information science grad students: socials, tours and career prep.',
+        about: 'Social events, tours of Seattle libraries and archives, and professional development.',
+        who: 'MLIS students; mixers open to all grads', requirements: 'No dues.',
+        steps: ['Come to a monthly mixer', 'Sign up for tours on their event pages'],
+        commitment: 'A couple of hours a month.', ways: ['Monthly mixers', 'Library and archive tours', 'Resume workshops'],
+        meets: 'Monthly, Wed 4:00–5:30 PM · Mary Gates Hall', slot: 'afternoons', recentCount: 1, lastEvent: 'Oct 28 · Archive tour', members: 110,
+        recurring: 'Mixers once a month, usually the last Wednesday.',
+        officers: [{ name: 'Grace Y.', role: 'President' }] }),
+      film: C({ id: 'film', name: 'Graduate Film Society', short: 'Graduate Film Society', abbr2: 'GF', color: 'gold', art: 'film', status: 'inactive', lastActive: 'May 2025', updated: 'May 14, 2025 (over a year ago)',
+        purpose: 'Screenings and discussion nights for grad students who love film.',
+        about: 'Monthly screenings followed by discussion. The club paused after its officers graduated in spring 2025.',
+        who: 'All grad students', requirements: 'None', steps: ['No current way to join while the club is inactive'],
+        commitment: 'Previously one evening a month.', ways: ['Previously: monthly screenings'], contact: 'No current contact',
+        meets: 'Previously Fridays, 7:00 PM · Kane Hall', slot: 'evenings', recentCount: 0, lastEvent: 'May 9, 2025 · Spring screening', members: 47,
+        recurring: '', officerNote: 'Officer positions are vacant.', officers: [], similar: ['rad', 'aliss'] }),
+      winfo: C({ id: 'winfo', name: 'Women in Informatics (WINFO)', short: 'WINFO', abbr2: 'WI', color: 'coral', art: 'tech', aud: 'undergrad', updated: 'Oct 20, 2026 (28 days ago)',
+        purpose: 'Undergraduate community supporting women in informatics and tech through events and mentorship.',
+        about: 'Workshops, hackathons and mentorship aimed mainly at undergraduates.',
+        who: 'Mainly undergraduates', requirements: 'Open membership', steps: ['Follow the club for event updates'],
+        commitment: 'Varies by event.', ways: ['Workshops', 'Hackathon'], meets: 'Biweekly, Thu 5:30 PM · Mary Gates Hall', slot: 'evenings', recentCount: 2, lastEvent: 'Nov 6 · Tech talk', members: 300,
+        recurring: 'Biweekly meetings.', officers: [{ name: 'Sofia G.', role: 'President' }] }),
+      swecc: C({ id: 'swecc', name: 'Software Engineering Career Club (SWECC)', short: 'SWECC', abbr2: 'SW', color: 'ink', art: 'career', aud: 'undergrad', updated: 'Nov 1, 2026 (16 days ago)',
+        purpose: 'Undergraduate club helping students prepare for software engineering careers.',
+        about: 'Interview prep, resume reviews and industry talks, mostly for undergraduates.',
+        who: 'Mainly undergraduates', requirements: 'Open membership', steps: ['Follow the club for event updates'],
+        commitment: 'Weekly sessions, drop in.', ways: ['Mock interviews', 'Resume reviews'], meets: 'Weekly, Tue 6:00 PM · CSE2', slot: 'evenings', recentCount: 4, lastEvent: 'Nov 10 · Mock interviews', members: 500,
+        recurring: 'Weekly sessions.', officers: [{ name: 'Ethan V.', role: 'President' }] })
+    };
+    const E = (o) => Object.assign({ gradOnly: true, firstTimer: true, cost: 'Free' }, o);
+    this.EVENTS = [
+      E({ id: 'e1', club: 'rad', title: 'Research After Dark: Science Trivia', dow: 'Wed', day: 18, mon: 'Nov', sort: 18, time: '7:00 – 9:00 PM', place: 'South Lake Union · venue sent with RSVP', placeShort: 'South Lake Union', spots: '22 spots left', deadline: 'Register by Nov 18, 12 PM', updated: 'Nov 9', desc: 'Teams of grad students and postdocs from across Seattle research institutions face off in science trivia.', newcomers: 'Come solo; organizers match newcomers into teams at the door. Most people don’t know anyone when they arrive.' }),
+      E({ id: 'e2', club: 'gpss', title: 'Grad Community Night at the HUB', dow: 'Thu', day: 19, mon: 'Nov', sort: 19, time: '5:00 – 7:00 PM', place: 'HUB 334, University of Washington', placeShort: 'HUB 334', spots: '60 spots left', deadline: 'Register by Nov 18', updated: 'Nov 10', desc: 'Food, games and a chance to meet grad students outside your department. Officers can answer questions about funding for your club.', newcomers: 'Drop-in format: stay for 20 minutes or the whole night. Name tags list your program so it’s easy to start a conversation.' }),
+      E({ id: 'e3', club: 'hcdegsa', title: 'Portfolio & Coffee Chat', dow: 'Fri', day: 20, mon: 'Nov', sort: 20, time: '4:00 – 6:00 PM', place: 'Sieg Hall, HCDE lounge', placeShort: 'Sieg Hall', spots: '14 spots left', deadline: 'Register by Nov 19', updated: 'Nov 11', desc: 'Bring your portfolio (or a work in progress) for informal feedback from second-year students and alumni.', newcomers: 'No portfolio needed: you can just listen in. First-years are the majority at this event.' }),
+      E({ id: 'e4', club: 'peaks', title: 'Discovery Park Loop Hike', dow: 'Sat', day: 21, mon: 'Nov', sort: 21, time: '9:00 AM – 1:00 PM', place: 'Meet at Red Square · carpools provided', placeShort: 'Red Square', spots: '8 spots left', deadline: 'Register by Nov 19 · waiver required', updated: 'Nov 12', desc: 'An easy 3-mile loop with views of Puget Sound. A UW ecologist talks about urban forests along the way. Bring water, a snack and rain layers.', newcomers: 'Beginner pace, with regular stops. A trip lead pairs first-timers with a returning member in each carpool.' }),
+      E({ id: 'e5', club: 'aliss', title: 'Library Grad Mixer', dow: 'Wed', day: 25, mon: 'Nov', sort: 25, time: '4:00 – 5:30 PM', place: 'Mary Gates Hall, Commons', placeShort: 'Mary Gates Hall', spots: '30 spots left', deadline: 'Register by Nov 24', updated: 'Nov 13', desc: 'Pre-break snacks and conversation with MLIS students and iSchool staff.', newcomers: 'Casual standing mixer. Officers greet newcomers at the door and introduce them around.' }),
+      E({ id: 'e6', club: 'epsa', title: 'Climate Policy Careers Panel', dow: 'Tue', day: 1, mon: 'Dec', sort: 31, time: '12:30 – 1:30 PM', place: 'Parrington Hall, Room 308', placeShort: 'Parrington 308', spots: '35 spots left', deadline: 'Register by Nov 27 (lunch count)', updated: 'Nov 12', desc: 'Practitioners from state government and nonprofits talk about their paths into climate policy work. Lunch provided.', newcomers: 'Panel plus Q&A; you can submit questions anonymously on a card. Stay after for a short informal chat.' }),
+      E({ id: 'e7', club: 'gpss', title: 'Funding Workshop for Grad Clubs', dow: 'Wed', day: 2, mon: 'Dec', sort: 32, time: '6:00 – 7:00 PM', place: 'HUB 332', placeShort: 'HUB 332', spots: '25 spots left', deadline: 'Register by Dec 1', updated: 'Nov 14', firstTimer: false, desc: 'How to apply for GPSS event funding. Aimed at club officers, including incoming officers taking over a club.', newcomers: 'Best for current or incoming club officers; bring your club’s event ideas.' })
+    ];
+    const longDays = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
+    const longMon = { Nov: 'November', Dec: 'December' };
+    const TAGS = { rad: ['Research & academia', 'Social & mixers'], gpss: ['Social & mixers', 'Advocacy & policy'], hcdegsa: ['Career & networking', 'Tech & design', 'Social & mixers'], peaks: ['Outdoors', 'Wellness', 'Research & academia'], aliss: ['Social & mixers', 'Food & coffee'], epsa: ['Advocacy & policy', 'Career & networking'], film: ['Arts & film'], winfo: ['Tech & design'], swecc: ['Career & networking', 'Tech & design'] };
+    Object.keys(this.CLUBS).forEach((k) => { this.CLUBS[k].tags = TAGS[k] || []; this.CLUBS[k].freshness = 'Info updated ' + this.CLUBS[k].updated; });
+    this.EVENTS.forEach((e) => { e.dateLong = longDays[e.dow] + ', ' + longMon[e.mon] + ' ' + e.day; e.tags = TAGS[e.club] || []; });
+    this.CAL = [
+      { id: 'gc', name: 'GradCircle calendar', note: 'Shows in My calendar' },
+      { id: 'google', name: 'Google Calendar', note: 'Syncs if the time or room changes' },
+      { id: 'outlook', name: 'Outlook / UW email', note: 'Adds to your UW Outlook calendar' },
+      { id: 'apple', name: 'Apple Calendar (.ics file)', note: 'Downloads a calendar file' }
+    ];
+    this.FOLLOW = [
+      { id: 'all', name: 'All updates', short: 'All updates', note: 'Notifications + email for new events and announcements' },
+      { id: 'digest', name: 'Weekly email digest', short: 'Weekly digest', note: 'One email every Monday' },
+      { id: 'events', name: 'New events only', short: 'New events only', note: 'Notification when an event is posted' }
+    ];
+    this.state = this.initialState(props);
+  }
+
+  initialState(props) {
+    const demo = ((props && props.startScreen) || 'Profile setup') !== 'Profile setup';
+    return {
+      screen: demo ? 'home' : 'onboard', stack: [], eventId: null, clubId: null,
+      name: demo ? 'Alex' : '', program: demo ? 'Human Centered Design & Engineering' : '', degree: demo ? "Master's" : '', year: demo ? '1st year' : '',
+      interests: demo ? ['Research & academia', 'Outdoors', 'Social & mixers'] : [],
+      profileDone: demo, registered: {}, cal: {}, following: {}, modal: null, followPick: 'all',
+      feed: 'foryou', search: '', aud: 'grad', fActive: false, fFit: false, month: 'Nov', free: demo ? ['evenings', 'weekends'] : [],
+      msgTo: '', msgSubject: '', msgBody: '', msgSent: false, toast: ''
+    };
+  }
+  componentDidUpdate(prev) { if (prev.startScreen !== this.props.startScreen) this.setState(this.initialState(this.props)); }
+  componentWillUnmount() { clearTimeout(this._t); }
+
+  showToast(msg) {
+    clearTimeout(this._t);
+    this.setState({ toast: msg });
+    this._t = setTimeout(() => this.setState({ toast: '' }), 3000);
+  }
+  nav(screen, extra) {
+    const s = this.state;
+    const stack = s.stack.concat([{ screen: s.screen, eventId: s.eventId, clubId: s.clubId }]);
+    this.setState(Object.assign({ stack: stack, screen: screen, modal: null }, extra || {}));
+  }
+  back() {
+    const s = this.state;
+    const prev = s.stack[s.stack.length - 1];
+    if (!prev) { this.setState({ screen: 'home', modal: null }); return; }
+    this.setState({ stack: s.stack.slice(0, -1), screen: prev.screen, eventId: prev.eventId, clubId: prev.clubId, modal: null });
+  }
+  tab(screen, extra) { this.setState(Object.assign({ screen: screen, stack: [], modal: null }, extra || {})); }
+  openEvent(id) { this.nav('event', { eventId: id }); }
+  openClub(id) { this.nav('club', { clubId: id }); }
+  openMessage(to) {
+    const c = this.CLUBS[this.state.clubId];
+    this.setState({ modal: 'msg', msgTo: to, msgSubject: 'Question about ' + c.short, msgBody: '', msgSent: false });
+  }
+
+  evView(e) {
+    const s = this.state;
+    const club = this.CLUBS[e.club];
+    const matches = e.tags.filter((t) => s.interests.indexOf(t) >= 0);
+    const calId = s.cal[e.id];
+    const calOpt = this.CAL.find((o) => o.id === calId);
+    return Object.assign({}, e, {
+      clubName: club.name, clubShort: club.short, color: club.color, abbr2: club.abbr2, art: e.art || club.art,
+      clubRecurring: club.recurring || 'Follow the club to hear about the next event.',
+      matchCount: matches.length, hasReason: matches.length > 0,
+      reason: matches.length ? 'Matches: ' + matches[0] : '',
+      isRegistered: !!s.registered[e.id], onCal: !!calId, notOnCal: !calId,
+      calLabel: calOpt ? calOpt.name : '',
+      open: () => this.openEvent(e.id),
+      addCal: () => this.setState({ eventId: e.id, modal: 'cal' })
+    });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const scr = s.screen;
+    const interests = this.INTERESTS.map((n) => {
+      const on = s.interests.indexOf(n) >= 0;
+      return { name: n, cls: on ? 'on' : '', pressed: on ? 'true' : 'false', toggle: () => this.setState({ interests: on ? s.interests.filter((x) => x !== n) : s.interests.concat([n]) }) };
+    });
+    const pill = (list, key) => list.map((n) => ({ name: n, cls: s[key] === n ? 'on' : '', pressed: s[key] === n ? 'true' : 'false', pick: () => this.setState({ [key]: n }) }));
+    const saveDisabled = !(s.name.trim() && s.interests.length);
+
+    const all = this.EVENTS.map((e) => this.evView(e));
+    const byDate = (a, b) => a.sort - b.sort;
+    let feed;
+    if (s.feed === 'foryou') {
+      feed = all.filter((e) => e.matchCount > 0).sort((a, b) => (b.matchCount - a.matchCount) || byDate(a, b));
+      if (!feed.length) feed = all.slice().sort(byDate);
+    } else if (s.feed === 'week') {
+      feed = all.filter((e) => e.sort <= 22).sort(byDate);
+    } else feed = all.slice().sort(byDate);
+    const thisWeek = all.filter((e) => e.sort <= 22).sort(byDate);
+
+    const clubArr = Object.keys(this.CLUBS).map((k) => this.CLUBS[k]);
+    const fitsFree = (c) => s.free.indexOf(c.slot) >= 0;
+    const clubView = (c) => Object.assign({}, c, { active: c.status === 'active', inactive: c.status !== 'active', isFollowing: !!s.following[c.id], fits: c.status === 'active' && fitsFree(c), audLabel: c.aud === 'grad' ? 'Graduate org' : 'Undergraduate org', open: () => this.openClub(c.id) });
+    const q = s.search.trim().toLowerCase();
+    const clubList = clubArr.filter((c) => {
+      if (s.aud !== 'all' && c.aud !== s.aud) return false;
+      if (s.fActive && c.status !== 'active') return false;
+      if (s.fFit && !fitsFree(c)) return false;
+      if (q && (c.name + ' ' + c.short + ' ' + c.tags.join(' ') + ' ' + c.purpose).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    }).map(clubView);
+
+    const evRaw = this.EVENTS.find((e) => e.id === s.eventId) || this.EVENTS[0];
+    const ev = this.evView(evRaw);
+
+    const club = this.CLUBS[s.clubId] || this.CLUBS.gpss;
+    const clubActive = club.status === 'active';
+    const clubEvents = all.filter((e) => e.club === club.id).sort(byDate);
+    const fPref = this.FOLLOW.find((o) => o.id === s.following[club.id]);
+    const officers = (club.officers || []).map((o) => ({
+      name: o.name, role: o.role, aria: 'Message ' + o.name,
+      initials: o.name.replace(/\./g, '').split(' ').map((x) => x[0]).join(''),
+      message: () => this.openMessage(o.name + ' (' + o.role + ')')
+    }));
+
+    const saved = all.filter((e) => e.isRegistered || e.onCal).sort(byDate);
+    const isNov = s.month === 'Nov';
+    const offset = isNov ? 0 : 2, nDays = isNov ? 30 : 31, base = isNov ? 0 : 30;
+    const cells = [];
+    for (let i = 0; i < offset; i++) cells.push({ num: '', cls: 'blank', chips: [] });
+    for (let d = 1; d <= nDays; d++) {
+      const key = base + d;
+      cells.push({
+        num: d, cls: (isNov && d === 17) ? 'today' : '',
+        chips: saved.filter((e) => e.sort === key).map((e) => ({ title: e.title, cls: e.isRegistered ? 'reg' : '', open: () => this.openEvent(e.id) }))
+      });
+    }
+    while (cells.length % 7) cells.push({ num: '', cls: 'blank', chips: [] });
+
+    const first = s.name.trim().split(' ')[0] || 'there';
+    const initials = s.name.trim().split(/\s+/).map((x) => x[0] || '').join('').slice(0, 2).toUpperCase() || '?';
+    const followingList = Object.keys(s.following).map((k) => {
+      const c = this.CLUBS[k];
+      return { name: c.name, short: c.short, abbr2: c.abbr2, color: c.color, pref: (this.FOLLOW.find((o) => o.id === s.following[k]) || {}).short, open: () => this.openClub(k) };
+    });
+    const regList = all.filter((e) => e.isRegistered).sort(byDate);
+
+    return {
+      isOnboard: scr === 'onboard', isApp: scr !== 'onboard',
+      isHome: scr === 'home', isClubs: scr === 'clubs', isClub: scr === 'club', isEvent: scr === 'event', isCalendar: scr === 'calendar', isProfile: scr === 'profile',
+      navHome: scr === 'home' ? 'on' : '', navClubs: (scr === 'clubs' || scr === 'club') ? 'on' : '', navCal: scr === 'calendar' ? 'on' : '', navProfile: scr === 'profile' ? 'on' : '',
+      goHome: () => this.tab('home'), goClubs: () => this.tab('clubs'), goCalendar: () => this.tab('calendar'), goProfile: () => this.tab('profile'),
+      back: () => this.back(),
+      calCount: saved.length, hasCalCount: saved.length > 0,
+
+      profileDone: s.profileDone,
+      onboardKicker: s.profileDone ? 'Your profile' : 'Step 1 of 1 · About you',
+      onboardTitle: s.profileDone ? 'Edit your profile' : 'Set up your profile',
+      saveLabel: s.profileDone ? 'Save changes' : 'Create profile',
+      name: s.name, program: s.program,
+      onName: (e) => this.setState({ name: e.target.value }),
+      onProgram: (e) => this.setState({ program: e.target.value }),
+      freeOpts: this.FREE.map((f) => { const on = s.free.indexOf(f.id) >= 0; return { name: f.name, cls: on ? 'on' : '', pressed: on ? 'true' : 'false', toggle: () => this.setState({ free: on ? s.free.filter((x) => x !== f.id) : s.free.concat([f.id]) }) }; }),
+      freeSummary: this.FREE.filter((f) => s.free.indexOf(f.id) >= 0).map((f) => f.name).join(', ') || 'not set (edit your profile)',
+      degrees: pill(this.DEGREES, 'degree'), years: pill(this.YEARS, 'year'), interests: interests,
+      saveDisabled: saveDisabled,
+      saveProfile: () => {
+        const wasDone = s.profileDone;
+        this.setState({ profileDone: true, screen: wasDone ? 'profile' : 'home', stack: [] });
+        this.showToast(wasDone ? 'Profile updated' : 'Profile created. Here are events picked for you.');
+      },
+      cancelEdit: () => this.tab('profile'),
+
+      firstName: first, initials: initials,
+      interestSummary: s.interests.join(', '),
+      isForYou: s.feed === 'foryou',
+      segForYou: s.feed === 'foryou' ? 'on' : '', segWeek: s.feed === 'week' ? 'on' : '', segAll: s.feed === 'all' ? 'on' : '',
+      segForYouSel: s.feed === 'foryou' ? 'true' : 'false', segWeekSel: s.feed === 'week' ? 'true' : 'false', segAllSel: s.feed === 'all' ? 'true' : 'false',
+      feedForYou: () => this.setState({ feed: 'foryou' }), feedWeek: () => this.setState({ feed: 'week' }), feedAll: () => this.setState({ feed: 'all' }),
+      feed: feed, thisWeek: thisWeek,
+
+      search: s.search,
+      onSearch: (e) => this.setState({ search: e.target.value, screen: 'clubs', stack: [], modal: null }),
+      hasSearch: !!q, clearSearch: () => this.setState({ search: '' }),
+      audTabs: [['grad', 'Graduate orgs'], ['undergrad', 'Undergraduate orgs'], ['all', 'All']].map((t) => ({ name: t[1], cls: s.aud === t[0] ? 'on' : '', pressed: s.aud === t[0] ? 'true' : 'false', pick: () => this.setState({ aud: t[0] }) })),
+      fActiveCls: s.fActive ? 'on' : '', fActivePressed: s.fActive ? 'true' : 'false', toggleActive: () => this.setState({ fActive: !s.fActive }),
+      fFitCls: s.fFit ? 'on' : '', fFitPressed: s.fFit ? 'true' : 'false', toggleFit: () => this.setState({ fFit: !s.fFit }),
+      resetFilters: () => this.setState({ search: '', aud: 'all', fActive: false, fFit: false }),
+      clubList: clubList, noClubs: clubList.length === 0,
+      clubCount: clubList.length + (clubList.length === 1 ? ' club' : ' clubs'),
+
+      club: Object.assign({}, club, {
+        officerHeading: clubActive ? '2026–27 officers' : 'Officers',
+      }),
+      clubSteps: club.steps, clubWays: club.ways,
+      clubFits: clubActive && fitsFree(club), clubNoFit: clubActive && !fitsFree(club),
+      clubActive: clubActive, clubInactive: !clubActive,
+      clubEvents: clubEvents, noClubEvents: clubEvents.length === 0,
+      clubFollowing: !!s.following[club.id], clubNotFollowing: !s.following[club.id],
+      clubFollowPref: fPref ? fPref.short : '',
+      followBtnLabel: clubActive ? 'Follow for updates' : 'Notify me if it restarts',
+      openFollow: () => this.setState({ modal: 'follow', followPick: s.following[club.id] || 'all' }),
+      followOptions: this.FOLLOW.map((o) => ({ name: o.name, note: o.note, cls: s.followPick === o.id ? 'on' : '', pressed: s.followPick === o.id ? 'true' : 'false', pick: () => this.setState({ followPick: o.id }) })),
+      followConfirmLabel: s.following[club.id] ? 'Save preference' : 'Follow club',
+      confirmFollow: () => {
+        this.setState({ following: Object.assign({}, s.following, { [club.id]: s.followPick }), modal: null });
+        this.showToast('You’ll get updates from ' + club.short);
+      },
+      unfollow: () => {
+        const f = Object.assign({}, s.following); delete f[club.id];
+        this.setState({ following: f, modal: null });
+        this.showToast('Unfollowed ' + club.short);
+      },
+      officers: officers,
+      messageAll: () => this.openMessage('All officers'),
+      similar: (club.similar || []).map((k) => clubView(this.CLUBS[k])),
+
+      ev: ev, evTags: ev.tags.slice(0, 2),
+      evRegistered: ev.isRegistered, evNotRegistered: !ev.isRegistered,
+      evOnCal: ev.onCal, evCalLabel: ev.calLabel,
+      calBtnLabel: ev.onCal ? 'Change calendar' : 'Add to calendar',
+      openEvClub: () => this.openClub(ev.club),
+      register: () => {
+        this.setState({ registered: Object.assign({}, s.registered, { [ev.id]: true }) });
+        this.showToast('You’re registered! A confirmation was sent to your UW email.');
+      },
+      unregister: () => {
+        const r = Object.assign({}, s.registered); delete r[ev.id];
+        this.setState({ registered: r });
+        this.showToast('Registration cancelled');
+      },
+      openCal: () => this.setState({ modal: 'cal' }),
+      calOptions: this.CAL.map((o) => ({
+        name: o.name, note: o.note, cls: s.cal[ev.id] === o.id ? 'on' : '',
+        pick: () => { this.setState({ cal: Object.assign({}, s.cal, { [ev.id]: o.id }), modal: null }); this.showToast('Added to ' + o.name); }
+      })),
+      removeCal: () => { const c = Object.assign({}, s.cal); delete c[ev.id]; this.setState({ cal: c, modal: null }); this.showToast('Removed from calendar'); },
+
+      isNov: isNov, isDec: !isNov, monthLabel: isNov ? 'November 2026' : 'December 2026',
+      prevMonth: () => this.setState({ month: 'Nov' }), nextMonth: () => this.setState({ month: 'Dec' }),
+      cells: cells, calItems: saved, calEmpty: saved.length === 0,
+
+      programLine: [s.degree, s.program, s.year].filter(Boolean).join(' · ') || 'Add your program',
+      myInterests: s.interests,
+      editProfile: () => this.nav('onboard'),
+      followingList: followingList, noFollowing: followingList.length === 0,
+      regList: regList, noRegs: regList.length === 0,
+
+      modalCal: s.modal === 'cal', modalFollow: s.modal === 'follow', modalMsg: s.modal === 'msg',
+      closeModal: () => this.setState({ modal: null }),
+      msgTo: s.msgTo, msgSubject: s.msgSubject, msgBody: s.msgBody,
+      onSubject: (e) => this.setState({ msgSubject: e.target.value }),
+      onBody: (e) => this.setState({ msgBody: e.target.value }),
+      tplEvents: () => this.setState({ msgBody: 'Hi! I was involved with ' + club.short + ' last year and wanted to ask what events you’re planning for 2026–27. Is there a schedule I can look at?' }),
+      tplJoin: () => this.setState({ msgBody: 'Hi! I’d like to get more involved with ' + club.short + '. What’s the best way to join or help out this year?' }),
+      sendDisabled: !s.msgBody.trim(),
+      sendMsg: () => this.setState({ msgSent: true }),
+      msgSent: s.msgSent, msgNotSent: !s.msgSent,
+
+      hasToast: !!s.toast, toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

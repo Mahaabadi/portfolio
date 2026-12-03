@@ -1,89 +1,85 @@
 // src/components/ui/ProjectCard.tsx
-// A single project preview for the Selected Work section.
-// Leads with the impact line (effect on people), then the title and quick context.
-
 import Link from "next/link";
 import Image from "next/image";
-import { Project } from "@/lib/types";
-import { Tag } from "@/components/ui/Tag";
+import type { Project } from "@/lib/types";
+import styles from "./ProjectCard.module.css";
 
 type ProjectCardProps = {
   project: Project;
+  prominent?: boolean;
 };
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, prominent = false }: ProjectCardProps) {
+  const flagship = prominent && project.slug === "gradcircle";
+  const titleId = `project-card-${project.slug}-title`;
+  const actionId = `project-card-${project.slug}-action`;
+
+  // The GradCircle skills reflect Maha's documented contribution.
+  // The remaining projects use their existing roles and platforms.
+  const tags = flagship
+    ? ["UX Research", "Product Design", "Claude Design"]
+    : [project.role, project.context.platform];
+
   return (
     <Link
       href={`/work/${project.slug}`}
-      className="project-card"
-      style={{
-        display: "block",
-        textDecoration: "none",
-        color: "inherit",
-        borderRadius: "var(--radius)",
-      }}
+      className={`${styles.card}${flagship ? ` ${styles.flagship}` : ""}`}
+      aria-labelledby={`${titleId} ${actionId}`}
     >
-      {/* Cover image */}
-      <div
-        style={{
-          position: "relative",
-          width: "100%",
-          aspectRatio: "16 / 10",
-          overflow: "hidden",
-          borderRadius: "var(--radius)",
-          border: "1px solid var(--color-line)",
-          background: "var(--color-surface)",
-        }}
-      >
-        <Image
-          src={project.cover}
-          alt={`${project.title} — cover`}
-          fill
-          sizes="(max-width: 720px) 100vw, 50vw"
-          style={{ objectFit: "cover" }}
-        />
-      </div>
-
-      {/* Text */}
-      <div style={{ marginTop: "var(--space-4)" }}>
-        {/* Impact leads — the effect on people */}
-        <p
-          style={{
-            margin: 0,
-            fontSize: "var(--text-lg)",
-            fontWeight: 500,
-            color: "var(--color-ink)",
-            lineHeight: 1.4,
-          }}
-        >
-          {project.impact}
-        </p>
-
-        {/* Title — an <h3> for document structure, styled to stay quieter than the impact line */}
-        <h3
-          style={{
-            margin: 0,
-            marginTop: "var(--space-2)",
-            fontSize: "var(--text-base)",
-            fontWeight: 400,
-            color: "var(--color-ink-soft)",
-          }}
-        >
-          {project.title}
-        </h3>
-
-        {/* Quick context */}
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "var(--space-2)",
-            marginTop: "var(--space-4)",
-          }}
-        >
-          <Tag>{project.context.year}</Tag>
-          <Tag>{project.context.platform}</Tag>
+      {flagship ? (
+        <div className={styles.flagshipVisual}>
+          <div className={styles.visualHeader}>
+            <span className={styles.annotation}>Featured project</span>
+            <span className={styles.campus}>UW · HCDE</span>
+          </div>
+          <div className={styles.laptop} aria-hidden="true">
+            <div className={styles.display}>
+              <div className={styles.camera} />
+              <div className={styles.screen}>
+                <Image
+                  src="/gradcircle/visuals/prototype-dashboard.webp"
+                  alt=""
+                  fill
+                  sizes="(max-width: 720px) 85vw, (max-width: 1200px) 70vw, 760px"
+                  className={styles.dashboard}
+                />
+              </div>
+            </div>
+            <div className={styles.base}>
+              <div className={styles.notch} />
+            </div>
+            <div className={styles.baseEdge} />
+          </div>
         </div>
+      ) : (
+        <div className={styles.cover}>
+          <Image
+            src={project.cover}
+            alt=""
+            fill
+            sizes="(max-width: 720px) 100vw, (max-width: 1200px) 50vw, 560px"
+            className={styles.coverImage}
+          />
+        </div>
+      )}
+
+      <div className={styles.copy}>
+        <div className={styles.headingRow}>
+          <h3 id={titleId} className={styles.title}>{project.title}</h3>
+          <span className={styles.year}>{project.context.year}</span>
+        </div>
+
+        <p className={styles.impact}>{project.impact}</p>
+
+        <div className={styles.tags}>
+          {tags.map((tag) => (
+            <span key={tag} className={styles.tag}>{tag}</span>
+          ))}
+        </div>
+
+        <span id={actionId} className={styles.action}>
+          View case study <span aria-hidden="true" className={styles.arrow}>→</span>
+        </span>
       </div>
     </Link>
   );
