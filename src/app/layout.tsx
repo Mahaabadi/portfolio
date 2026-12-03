@@ -25,7 +25,7 @@ const kalam = Kalam({
 });
 
 export const metadata: Metadata = {
-  title: "Maha — Digital Product Designer",
+  title: "Maha Abadi — UX Designer and Researcher",
   description:
     "Designing products that help people feel more capable, connected, and supported.",
 };
