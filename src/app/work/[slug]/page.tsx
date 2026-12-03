@@ -2,13 +2,16 @@
 // The dynamic project page (Layer 2 — the concise story).
 // This file only fetches data and composes the project-page components.
 
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import {
   projects,
   getProjectBySlug,
   getNextProject,
 } from "@/lib/projects";
+import { GradCircleCaseStudy } from "@/components/project/GradCircleCaseStudy";
+import { MultilingualHealthCaseStudy } from "@/components/project/MultilingualHealthCaseStudy";
+import { CoParentCaseStudy } from "@/components/project/CoParentCaseStudy";
 import { ProjectHeader } from "@/components/project/ProjectHeader";
 import { ProjectDecisions } from "@/components/project/ProjectDecisions";
 import { ProjectOutcome } from "@/components/project/ProjectOutcome";
@@ -38,6 +41,7 @@ export default async function ProjectPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === "day-draft") redirect("/work/co-parent-ai");
   const project = getProjectBySlug(slug);
 
   // Unknown slug → 404.
@@ -46,6 +50,18 @@ export default async function ProjectPage({
   }
 
   const next = getNextProject(project.slug);
+
+  if (slug === "co-parent-ai") {
+    return <CoParentCaseStudy />;
+  }
+
+  if (slug === "multilingual-healthcare") {
+    return <MultilingualHealthCaseStudy />;
+  }
+
+  if (slug === "gradcircle") {
+    return <GradCircleCaseStudy />;
+  }
 
   return (
     <article>

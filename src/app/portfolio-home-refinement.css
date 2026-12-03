@@ -1,0 +1,137 @@
+/* Homepage refinement — paper, handwritten identity, and the reading surface. */
+@font-face {
+  font-family: "Maha Print";
+  src: url("/portfolio-fonts/ShadowsIntoLight.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root { --maha-print: "Maha Print", "Bradley Hand", cursive; }
+
+/* The menu remains a floating paper pill. A feathered blur behind the entire
+   top reading area appears when the page scrolls; it never intercepts clicks. */
+.site-nav {
+  --nav-top-inset: 24px;
+  top: var(--nav-top-inset);
+}
+.site-nav::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--nav-top-inset) - 2px) 0 -35px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(245,240,228,.91) 0%, rgba(245,240,228,.76) 56%, rgba(245,240,228,.32) 83%, transparent 100%);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.site-nav[data-scrolled="true"]::before { opacity: 1; }
+.site-nav .site-nav-bar {
+  position: relative;
+  z-index: 1;
+  background-color: #E6DCCB;
+}
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  .site-nav::before {
+    background: rgba(245,240,228,.44);
+    -webkit-backdrop-filter: blur(17px) saturate(.82);
+    backdrop-filter: blur(17px) saturate(.82);
+    -webkit-mask-image: linear-gradient(to bottom,#000 0%,#000 45%,rgba(0,0,0,.82) 67%,transparent 100%);
+    mask-image: linear-gradient(to bottom,#000 0%,#000 45%,rgba(0,0,0,.82) 67%,transparent 100%);
+  }
+  .site-nav .site-nav-bar {
+    background-color: rgba(230,220,203,.93);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+@media (max-width:480px) {
+  .site-nav { --nav-top-inset: 12px; margin-top:12px; padding-inline:8px; }
+  .site-nav .site-nav-bar { padding:3px 12px; min-height:54px; border-radius:23px; }
+  .site-nav .site-nav-list { column-gap:8px; row-gap:0; }
+  .site-nav .site-nav-link { min-height:44px; padding-inline:3px; font-size:.82rem; }
+}
+@media (max-width:375px) {
+  .site-nav .site-nav-bar { padding-inline:8px; }
+  .site-nav .site-nav-list { column-gap:5px; }
+}
+
+/* A hand-lettered introduction. Layout and portrait assets stay intact. */
+.journal-hero .journal-copy .maha-identity { margin:0 0 clamp(11px,1.05vw,17px); }
+.journal-hero .journal-copy .maha-name {
+  margin:0;
+  font-family:var(--maha-print);
+  font-size:clamp(3rem,5vw,5.25rem);
+  line-height:1.06;
+  font-weight:400;
+  letter-spacing:-.025em;
+  color:#791D29;
+}
+.journal-hero .journal-copy .maha-role {
+  margin:5px 0 0;
+  font:600 clamp(1rem,1.27vw,1.3rem)/1.3 var(--font-sans,system-ui,sans-serif);
+  color:#51563B;
+  letter-spacing:-.015em;
+}
+.journal-hero .journal-copy .maha-location {
+  position:relative; display:flex; align-items:center; width:fit-content;
+  gap:7px; margin:6px 0 0; color:#51563B;
+  font:500 .85rem/1.4 var(--font-sans,system-ui,sans-serif);
+}
+.maha-location svg { flex:none; width:59px; height:28px; color:#791D29; }
+.maha-location-label { white-space:nowrap; }
+.journal-hero .journal-copy .journal-heading {
+  margin:0; font-family:var(--font-serif,Georgia,serif);
+  font-size:clamp(1.55rem,2.4vw,2.95rem); font-weight:600;
+  line-height:1.19; letter-spacing:-.033em; color:#51563B;
+}
+.journal-hero .journal-copy .journal-headline-line { display:block; }
+.journal-hero .journal-copy .journal-headline-accent { color:#791D29; }
+.journal-hero .journal-copy .journal-description {
+  font-size:clamp(.875rem,1.02vw,1rem);
+  line-height:1.55; max-width:49ch;
+  margin:clamp(11px,1.15vw,18px) 0 0;
+  font-family:var(--font-sans,system-ui,sans-serif); font-weight:400; color:#51563B;
+}
+.journal-hero .journal-copy .journal-actions { margin-top:clamp(13px,1.35vw,22px); gap:9px 16px; }
+.journal-hero .journal-copy .journal-contact-button,
+.journal-hero .journal-copy .journal-work-link { min-height:44px; font-size:.94rem; }
+.journal-hero .journal-copy .journal-contact-button { padding-inline:18px; }
+
+@media (min-width:1101px) and (max-width:1280px) {
+  .journal-hero .journal-copy .maha-name { font-size:clamp(2.8rem,4.35vw,3.75rem); }
+  .journal-hero .journal-copy .maha-identity { margin-bottom:10px; }
+  .journal-hero .journal-copy .journal-heading { font-size:clamp(1.55rem,2.3vw,2.35rem); }
+  .journal-hero .journal-copy .journal-description { margin-top:10px; font-size:.875rem; line-height:1.5; }
+  .journal-hero .journal-copy .journal-actions { margin-top:12px; gap:9px 13px; }
+}
+@media (max-width:1100px) {
+  .journal-hero-section#top { scroll-margin-top:108px; }
+  .journal-hero .journal-copy .maha-name { font-size:clamp(3.25rem,9vw,4.9rem); }
+  .journal-hero .journal-copy .maha-identity { margin-bottom:16px; }
+  .journal-hero .journal-copy .journal-heading { font-size:clamp(1.65rem,4.7vw,2.65rem); }
+  .journal-hero .journal-copy .journal-description { font-size:.94rem; }
+}
+@media (max-width:390px) {
+  .journal-hero .journal-copy .maha-name { font-size:3.05rem; }
+  .journal-hero .journal-copy .journal-heading { font-size:1.52rem; }
+}
+
+/* Only the homepage work section uses this little handwritten heading. */
+#work .maha-work-header { max-width:47rem; margin:0 0 clamp(26px,3vw,42px); }
+#work .maha-work-label {
+  margin:0 0 5px; color:#51563B; font-size:.78rem; font-weight:600;
+  letter-spacing:.13em; text-transform:uppercase;
+}
+#work .maha-work-title {
+  margin:0; color:#51563B; font-family:var(--maha-print); font-weight:400;
+  font-size:clamp(3rem,5.7vw,5rem); line-height:1.15; letter-spacing:0;
+}
+#work .maha-work-intro {
+  margin:12px 0 0; color:#51563B; font-size:clamp(.95rem,1.2vw,1.12rem);
+  line-height:1.6; max-width:58ch;
+}
+#work { scroll-margin-top:128px; }
+@media(max-width:480px) { #work { scroll-margin-top:150px; } }
+@media (prefers-reduced-motion:reduce) {
+  .site-nav::before { transition:none; }
+}

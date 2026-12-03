@@ -29,7 +29,7 @@ export function Nav() {
     const syncSection = () => {
       setWorkReached(
         work.getBoundingClientRect().top <=
-          nav.getBoundingClientRect().bottom,
+          nav.getBoundingClientRect().bottom + 88,
       );
     };
 
@@ -45,6 +45,21 @@ export function Nav() {
       window.removeEventListener("scroll", syncSection);
       window.removeEventListener("resize", syncSection);
     };
+  }, [pathname]);
+
+  // The page behind the floating navigation softly fades as visitors scroll.
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    function syncScroll() {
+      if (nav) {
+        const value = window.scrollY > 16 ? "true" : "false";
+        if (nav.dataset.scrolled !== value) nav.dataset.scrolled = value;
+      }
+    }
+    syncScroll();
+    window.addEventListener("scroll", syncScroll, { passive: true });
+    return () => window.removeEventListener("scroll", syncScroll);
   }, [pathname]);
 
   const homeSection = workReached ? "/#work" : "/#top";

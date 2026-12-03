@@ -375,3 +375,58 @@ select {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* BEGIN standalone contact update */
+/* Contact page and shared email actions — standalone styles. */
+@font-face {
+  font-family: "Contact Signature";
+  src: url("/portfolio-fonts/LaBelleAurore.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.portfolio-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px;
+  padding:11px 19px; border:1px solid #791D29; border-radius:10px;
+  color:#FBF8F0; background:#791D29; font-size:1rem; font-weight:600;
+  text-decoration:none; cursor:pointer; transition:background .2s,transform .2s;
+}
+.portfolio-button svg, .portfolio-email-address svg, .polish-resume-download svg, .polish-contact-footer svg { width:19px; height:19px; flex-shrink:0; }
+.portfolio-button:hover { background:#4D101C; }
+.portfolio-email-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; }
+.portfolio-email-actions.is-centered { justify-content:center; }
+.portfolio-email-address { display:inline-flex; align-items:center; gap:7px; color:#51563B; text-decoration:underline; text-underline-offset:4px; overflow-wrap:anywhere; min-height:44px; }
+.portfolio-sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; padding:0; border:0; margin:-1px; }
+.polish-eyebrow { font-size:.76rem; font-weight:700; color:#51563B; letter-spacing:.14em; }
+.polish-contact { max-width:700px; margin:0 auto; padding:clamp(44px,7vw,90px) 24px 30px; color:#51563B; }
+.polish-contact-heading { position:relative; margin-bottom:29px; }
+.polish-contact-heading h1 { color:#791D29; font-weight:600; font-size:clamp(2.4rem,6.4vw,4rem); line-height:1.16; margin:9px 0 0; letter-spacing:-.035em; }
+.polish-contact-note { display:flex; align-items:center; justify-content:flex-end; gap:5px; color:#791D29; font:400 1.7rem/1.15 var(--font-signature,"Contact Signature",cursive); margin:-2px 7px 0 auto; transform:rotate(-3deg); width:fit-content; }
+.polish-contact-note svg { width:67px; height:31px; }
+.polish-contact-list { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.polish-contact-card { width:100%; box-sizing:border-box; display:grid; grid-template-columns:48px minmax(0,1fr) 24px; gap:16px; align-items:center; background:#FBF8F0; padding:17px 19px; border:1px solid #D7CEBC; border-radius:13px; color:#51563B; text-decoration:none; text-align:left; cursor:pointer; transition:background .2s,border-color .2s,transform .2s; }
+.polish-contact-icon { width:48px; height:48px; border-radius:9px; display:grid; place-items:center; background:#E6DCCB; color:#51563B; }
+.polish-contact-copy { min-width:0; display:flex; flex-direction:column; gap:3px; }
+.polish-contact-copy strong { color:#51563B; font-size:1.05rem; line-height:1.25; }
+.polish-contact-copy > span { color:#55554f; font-size:.9rem; line-height:1.4; overflow-wrap:anywhere; }
+.polish-card-arrow { width:22px; height:22px; color:#791D29; transition:transform .2s; }
+.polish-contact-card:hover { border-color:#ad9b81; background:#F5F0E4; transform:translateY(-2px); }
+.polish-contact-card:hover .polish-card-arrow { transform:translateX(3px); }
+.polish-resume-download { display:inline-flex; align-items:center; gap:7px; color:#791D29; font-size:.93rem; font-weight:600; text-decoration:underline; text-underline-offset:4px; min-height:44px; justify-self:start; }
+.polish-contact-footer { margin-top:25px; padding-top:15px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; justify-content:space-between; border-top:1px solid #D7CEBC; font-size:.91rem; }
+.polish-contact-footer a { display:inline-flex; align-items:center; gap:6px; color:#51563B; text-decoration:underline; text-underline-offset:4px; min-height:44px; }
+@media (max-width:420px) {
+  .polish-contact { padding-inline:16px; }
+  .polish-contact-card { grid-template-columns:40px minmax(0,1fr) 19px; gap:11px; padding:15px 12px; }
+  .polish-contact-icon { width:40px; height:40px; }
+  .polish-contact-note { margin-top:7px; }
+}
+
+
+.polish-contact :focus-visible, .portfolio-email-actions :focus-visible { outline:2px solid #791D29; outline-offset:4px; }
+@media(prefers-reduced-motion:reduce) {
+  .polish-contact-card, .polish-card-arrow, .portfolio-button { transition:none; }
+  .polish-contact-card:hover, .polish-contact-card:hover .polish-card-arrow { transform:none; }
+}
+/* END standalone contact update */

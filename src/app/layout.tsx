@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Lora, Kalam } from "next/font/google";
 import "./globals.css";
+import "./portfolio-home-refinement.css";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 

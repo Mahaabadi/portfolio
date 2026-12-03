@@ -1,127 +1,46 @@
-// src/app/contact/page.tsx
-// Contact: a warm invitation and the few ways to reach me.
-// Primary email interaction is handled by the reusable EmailContact component.
-
 import type { Metadata } from "next";
-import { Container } from "@/components/layout/Container";
-import { EmailContact } from "@/components/ui/EmailContact";
+import Link from "next/link";
+import { CopyEmailButton } from "@/components/ui/EmailContact";
+import { PortfolioIcon } from "@/components/ui/PortfolioIcon";
 
 export const metadata: Metadata = {
-  title: "Contact — Maha",
-  description:
-    "Get in touch — about a role, a project, or an idea worth talking through.",
+  title: "Contact | Maha Abadi",
+  description: "Connect with Maha Abadi, UX designer and researcher in Seattle, Washington.",
 };
 
-const secondaryLinks = [
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/maha-abadi",
-  },
-  {
-    label: "Résumé",
-    href: "/resume.pdf",
-  },
-];
+const email = "mahaabadi9@gmail.com";
 
 export default function ContactPage() {
   return (
-    <article
-      style={{
-        paddingBlockStart: "var(--space-16)",
-        paddingBlockEnd: "var(--space-24)",
-      }}
-    >
-      <Container>
-        <div style={{ maxWidth: "40rem" }}>
-          {/* Eyebrow */}
-          <p
-            style={{
-              margin: 0,
-              fontSize: "var(--text-sm)",
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              color: "var(--color-ink-soft)",
-            }}
-          >
-            Contact
-          </p>
-
-          {/* Heading */}
-          <h1
-            style={{
-              margin: 0,
-              marginTop: "var(--space-6)",
-              fontSize: "clamp(2rem, 5vw, 3rem)",
-              lineHeight: 1.15,
-              letterSpacing: "-0.02em",
-              fontWeight: 600,
-              color: "var(--color-ink)",
-            }}
-          >
-            Let&apos;s talk.
-          </h1>
-
-          {/* Intro */}
-          <p
-            style={{
-              margin: 0,
-              marginTop: "var(--space-6)",
-              fontSize: "var(--text-xl)",
-              lineHeight: 1.5,
-              color: "var(--color-ink-muted)",
-            }}
-          >
-            Whether it&apos;s a role, a project, or an idea you&apos;re still
-            chewing on, I&apos;d love to hear from you. Some of the best
-            conversations start before there&apos;s a perfect reason for them.
-          </p>
-
-          {/* Email component */}
-          <div style={{ marginTop: "var(--space-8)" }}>
-            <EmailContact align="left" />
-          </div>
-
-          {/* Secondary links */}
-          <div
-            style={{
-              marginTop: "var(--space-8)",
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "var(--space-6)",
-            }}
-          >
-            {secondaryLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
-                style={{
-                  fontSize: "var(--text-base)",
-                  color: "var(--color-ink-muted)",
-                }}
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-
-          {/* Availability */}
-          <p
-            style={{
-              margin: 0,
-              marginTop: "var(--space-16)",
-              fontSize: "var(--text-base)",
-              color: "var(--color-ink-soft)",
-            }}
-          >
-            Open to new product design roles, freelance collaborations, and
-            conversations about building products that make people feel more
-            capable, connected, and supported.
-          </p>
+    <article className="polish-contact">
+      <header className="polish-contact-heading">
+        <span className="polish-eyebrow">CONTACT</span>
+        <h1>Let&apos;s connect.</h1>
+        <div className="polish-contact-note" aria-hidden="true">
+          <span>Say hello!</span>
+          <svg viewBox="0 0 90 40" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 6c17 18 37 6 53 16 8 5 14 10 29 9m-11-8 11 8-11 7" /></svg>
         </div>
-      </Container>
+      </header>
+      <div className="polish-contact-list">
+        <a className="polish-contact-card" href={`mailto:${email}`}>
+          <span className="polish-contact-icon"><PortfolioIcon name="mail" /></span>
+          <span className="polish-contact-copy"><strong>Email me</strong><span>{email}</span></span>
+          <PortfolioIcon name="arrow" className="polish-card-arrow" />
+        </a>
+        <CopyEmailButton card />
+        <a className="polish-contact-card" href="https://www.linkedin.com/in/maha-abadi/" target="_blank" rel="noopener noreferrer">
+          <span className="polish-contact-icon"><PortfolioIcon name="linkedin" /></span>
+          <span className="polish-contact-copy"><strong>LinkedIn</strong><span>Connect with me professionally</span></span>
+          <PortfolioIcon name="arrow" className="polish-card-arrow" />
+        </a>
+        <a className="polish-contact-card" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+          <span className="polish-contact-icon"><PortfolioIcon name="file" /></span>
+          <span className="polish-contact-copy"><strong>Résumé</strong><span>View my experience and qualifications (PDF)</span></span>
+          <PortfolioIcon name="arrow" className="polish-card-arrow" />
+        </a>
+        <a href="/resume.pdf" download="Maha-Abadi-Resume.pdf" className="polish-resume-download"><PortfolioIcon name="download" /> Download résumé (PDF)</a>
+      </div>
+      <footer className="polish-contact-footer"><Link href="/#work"><PortfolioIcon name="left" /> Back to selected work</Link><span>Seattle, WA</span></footer>
     </article>
   );
 }

@@ -36,7 +36,7 @@ export function Hero() {
   const reduce = useReducedMotion();
 
   return (
-    <section className="journal-hero-section">
+    <section id="top" className="journal-hero-section">
       <div className="journal-hero">
 
         {/* Journal background */}
@@ -61,18 +61,37 @@ export function Hero() {
           initial={reduce ? false : "hidden"}
           animate={reduce ? undefined : "show"}
         >
+          <motion.div className="maha-identity" variants={reduce ? undefined : item}>
+            <p className="maha-name">Maha Abadi</p>
+            <p className="maha-role">UX Designer and Researcher</p>
+            <p className="maha-location">
+              <svg viewBox="0 0 66 32" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                {/* A tiny Seattle skyline, a hand-drawn trail and a map pin. */}
+                <path d="M2 27h23M6 26V21h4v5M20 26v-9h4v9M13 26l1.5-17M18 26 16.5 9M12 9h7M10 7c3-2.7 7.5-2.7 11 0l-2.7 2h-5.7L10 7ZM15.5 5V1.5" />
+                <path d="M27 27c5.5-9 10 4 15-3 1.5-2 2-5 4.5-5" strokeDasharray="2 3.5" />
+                <path d="M48 11a7.5 7.5 0 0 1 15 0c0 4.7-7.5 12.5-7.5 12.5S48 15.7 48 11Z" />
+                <circle cx="55.5" cy="11" r="2.8" />
+              </svg>
+              <span className="maha-location-label">Seattle, WA</span>
+            </p>
+          </motion.div>
           <motion.h1
-            className="journal-heading handwritten-heading"
+            className="journal-heading"
             variants={reduce ? undefined : item}
           >
-            Your headline goes here.
+            <span className="journal-headline-line">I understand people,</span>
+            <span className="journal-headline-line journal-headline-accent">challenge assumptions,</span>
+            <span className="journal-headline-line">and design better experiences.</span>
           </motion.h1>
 
           <motion.p
             className="journal-description"
             variants={reduce ? undefined : item}
           >
-            Your introduction and supporting text will go here.
+            I&apos;m a UX designer and researcher with a background in Sociology and
+            Anthropology, currently pursuing my Master&apos;s in Human-Centered
+            Design &amp; Engineering at the University of Washington. I bring social
+            science and product design together to create accessible, meaningful digital experiences.
           </motion.p>
 
           <motion.div
@@ -80,17 +99,17 @@ export function Hero() {
             variants={reduce ? undefined : item}
           >
             <a
-              href="/contact"
+              href="#work"
               className="journal-contact-button"
             >
-              Let&apos;s talk
+              Explore my work →
             </a>
 
             <a
-              href="#work"
+              href="/about"
               className="journal-work-link"
             >
-              See selected work →
+              More about me →
             </a>
           </motion.div>
         </motion.div>
@@ -317,7 +336,7 @@ export function Hero() {
 
         /* Mobile */
 
-        @media (max-width: 820px) {
+        @media (max-width: 1100px) {
           .journal-hero-section {
             margin-top: 0;
             padding: 24px 0 48px;
@@ -367,6 +386,56 @@ export function Hero() {
 
           .journal-portrait-photo {
             transform: translateX(-4%) scale(1.55);
+          }
+        }
+
+
+        /* Approved homepage introduction */
+        .journal-greeting {
+          margin: 0 0 9px;
+          color: #51563B;
+          font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+          font-weight: 500;
+          line-height: 1.4;
+        }
+
+        .journal-headline-line {
+          display: block;
+        }
+
+        .journal-headline-accent {
+          color: #791D29;
+        }
+
+        @media (min-width: 1025px) {
+          .journal-heading {
+            font-size: clamp(1.7rem, 2.75vw, 3.25rem);
+            line-height: 1.18;
+          }
+
+          .journal-description {
+            margin-top: 18px;
+            line-height: 1.55;
+          }
+
+          .journal-actions {
+            margin-top: 22px;
+            gap: 16px;
+          }
+        }
+
+        @media (min-width: 1025px) and (max-width: 1200px) {
+          .journal-description {
+            font-size: 0.94rem;
+          }
+
+          .journal-contact-button {
+            padding-inline: 16px;
+          }
+
+          .journal-contact-button,
+          .journal-work-link {
+            font-size: 0.94rem;
           }
         }
 
